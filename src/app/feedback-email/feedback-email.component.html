@@ -1,0 +1,69 @@
+<div class="feedback-container">
+  <h1>📧 ईमेलद्वारे प्रतिक्रिया पाठवा</h1>
+  <p>आपली प्रतिक्रिया आम्हाला ईमेलद्वारे पाठवा.</p>
+
+  <div *ngIf="errorMessage" class="error-msg">{{ errorMessage }}</div>
+  <div *ngIf="isSuccess" class="success-msg">✅ धन्यवाद! आपली प्रतिक्रिया पाठवली गेली.</div>
+
+  <form (ngSubmit)="sendEmail()">
+    <div class="form-group">
+      <label>👤 नाव *</label>
+      <input type="text" [(ngModel)]="feedbackData.name" name="name" required />
+    </div>
+
+    <div class="form-group">
+      <label>📱 मोबाईल *</label>
+      <input type="tel" [(ngModel)]="feedbackData.phone" name="phone" required />
+    </div>
+
+    <div class="form-group">
+      <label>📧 ईमेल</label>
+      <input type="email" [(ngModel)]="feedbackData.email" name="email" />
+    </div>
+
+    <div class="form-group">
+      <label>📍 शहर/गाव</label>
+      <input type="text" [(ngModel)]="feedbackData.location" name="location" />
+    </div>
+
+    <div class="form-group">
+      <label>⭐ रेटिंग *</label>
+      <div class="stars">
+        <label *ngFor="let star of [1,2,3,4,5]">
+          <input type="radio" name="rating" [value]="star" [(ngModel)]="feedbackData.rating" /> ⭐
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>🔧 सेवा</label>
+      <select [(ngModel)]="feedbackData.service" name="service">
+        <option value="">-- निवडा --</option>
+        <option>सबमर्सिबल पंप विक्री</option>
+        <option>बोअरवेल पंप बसविणे</option>
+        <option>सबमर्सिबल पंप दुरुस्ती</option>
+        <option>मोटार रिवाइंडिंग</option>
+        <option>इलेक्ट्रिकल ट्रबलशूटिंग</option>
+        <option>स्टार्टर पॅनेल दुरुस्ती</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>📝 संदेश *</label>
+      <textarea [(ngModel)]="feedbackData.message" name="message" rows="4" required></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>
+        <input type="checkbox" [(ngModel)]="feedbackData.consent" name="consent" />
+        मी माझी प्रतिक्रिया शेअर करण्यास सहमत आहे
+      </label>
+    </div>
+
+    <button type="submit" [disabled]="isSending">
+      {{ isSending ? '⏳ पाठवत आहे...' : '📤 ईमेल पाठवा' }}
+    </button>
+
+    <a routerLink="/">⬅ मुख्य पानावर जा</a>
+  </form>
+</div>

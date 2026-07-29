@@ -1,10 +1,11 @@
 ﻿import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
@@ -13,6 +14,41 @@ export class HomeComponent {
   showScrollTop: boolean = false;
   isScrolled: boolean = false;
 
+  // Feedback data
+  feedbacks: any[] = [
+    {
+      name: 'रवी पाटील',
+      location: 'शिरोळ',
+      rating: 5,
+      message: 'नदाफ इलेक्ट्रिकलची सेवा खूप चांगली आहे. पंप दुरुस्ती जलद आणि कार्यक्षम. वाजवी दर. मी नक्कीच पुन्हा सेवा घेईन.',
+      date: '२ दिवसांपूर्वी'
+    },
+    {
+      name: 'सुनीता देशमुख',
+      location: 'नांदणी',
+      rating: 5,
+      message: 'सबमर्सिबल पंप बसवण्यात उत्तम मदत. तंत्रज्ञ खूप अनुभवी आणि मदतशील. सेवेचा दर्जा उत्कृष्ट.',
+      date: '५ दिवसांपूर्वी'
+    },
+    {
+      name: 'अजय जाधव',
+      location: 'कोल्हापूर',
+      rating: 4,
+      message: 'मोटार रिवाइंडिंग उत्तम केले. पंप आता नवीनसारखा चालतो. सेवा वेळेवर आणि गुणवत्तापूर्ण.',
+      date: '१ आठवड्यापूर्वी'
+    }
+  ];
+
+  // ✅ Helper methods for star ratings
+  getStars(rating: number): number[] {
+    return Array(rating).fill(0);
+  }
+
+  getEmptyStars(rating: number): number[] {
+    return Array(5 - rating).fill(0);
+  }
+
+  // ===== Navigation =====
   toggleMenu(): void {
     this.isMenuOpen = !this.isMenuOpen;
     if (this.isMenuOpen) {
@@ -43,5 +79,36 @@ export class HomeComponent {
 
   scrollToTop(): void {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ===== Submit Feedback =====
+  submitFeedback(event: Event): void {
+    event.preventDefault();
+    
+    const name = (document.getElementById('feedbackName') as HTMLInputElement)?.value;
+    const phone = (document.getElementById('feedbackPhone') as HTMLInputElement)?.value;
+    const email = (document.getElementById('feedbackEmail') as HTMLInputElement)?.value;
+    const location = (document.getElementById('feedbackLocation') as HTMLInputElement)?.value;
+    const message = (document.getElementById('feedbackMessage') as HTMLTextAreaElement)?.value;
+    const ratingInput = document.querySelector('input[name="rating"]:checked') as HTMLInputElement;
+    const rating = ratingInput ? parseInt(ratingInput.value) : 5;
+    const consent = (document.getElementById('feedbackConsent') as HTMLInputElement)?.checked;
+
+    if (!name || !phone || !message) {
+      alert('कृपया सर्व आवश्यक फील्ड भरा.');
+      return;
+    }
+
+    const newFeedback = {
+      name: name,
+      location: location || 'ग्राहक',
+      rating: rating,
+      message: message,
+      date: 'आत्ताच'
+    };
+
+    this.feedbacks.unshift(newFeedback);
+    (document.getElementById('feedbackForm') as HTMLFormElement)?.reset();
+    alert('धन्यवाद! आपली प्रतिक्रिया यशस्वीरित्या पाठवली गेली. 🎉');
   }
 }

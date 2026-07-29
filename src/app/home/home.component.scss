@@ -1558,3 +1558,648 @@
     font-size: 0.9rem;
   }
 }
+/* ========================================
+   FEEDBACK / REVIEW SECTION
+   ======================================== */
+.feedback-section {
+  padding: 4rem 0;
+  background: linear-gradient(135deg, #f8fafc, #eef2f7);
+}
+
+.feedback-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+/* Feedback Form */
+.feedback-form-wrapper {
+  background: white;
+  border-radius: 24px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(102, 126, 234, 0.1);
+}
+
+.feedback-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.feedback-header i {
+  color: #f59e0b;
+  font-size: 1.1rem;
+}
+
+.feedback-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #0b2a3b;
+  margin-left: 0.5rem;
+}
+
+.feedback-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.feedback-form .form-group {
+  margin-bottom: 1rem;
+}
+
+.feedback-form .form-group label {
+  display: block;
+  font-weight: 500;
+  color: #0b2a3b;
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+}
+
+/* Star Rating */
+.rating-group {
+  margin: 1rem 0 1.5rem;
+}
+
+.rating-group label {
+  display: block;
+  font-weight: 500;
+  color: #0b2a3b;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.star-rating {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 0.2rem;
+}
+
+.star-rating input {
+  display: none;
+}
+
+.star-rating label {
+  font-size: 2rem;
+  color: #d1d5db;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.star-rating label:hover,
+.star-rating label:hover ~ label,
+.star-rating input:checked ~ label {
+  color: #f59e0b;
+  transform: scale(1.1);
+}
+
+.star-rating label i {
+  transition: all 0.2s ease;
+}
+
+.star-rating label:hover i {
+  transform: scale(1.2);
+}
+
+/* Checkbox */
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #667eea;
+  cursor: pointer;
+}
+
+.checkbox-label span {
+  user-select: none;
+}
+
+.feedback-submit {
+  width: 100%;
+  justify-content: center;
+  padding: 0.9rem;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+/* Recent Feedback */
+.recent-feedback h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #0b2a3b;
+  margin-bottom: 1.5rem;
+}
+
+.recent-feedback h3 i {
+  color: #667eea;
+  margin-right: 10px;
+}
+
+.feedback-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  border: 1px solid #eef2f7;
+  transition: all 0.3s ease;
+}
+
+.feedback-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.feedback-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.feedback-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar {
+  font-size: 2.2rem;
+  color: #667eea;
+}
+
+.feedback-user h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0b2a3b;
+  margin: 0;
+}
+
+.feedback-user span {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.feedback-stars {
+  color: #f59e0b;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.feedback-text {
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0.5rem 0 0.8rem;
+  font-style: italic;
+}
+
+.feedback-date {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.view-all-feedback {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #667eea;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.8rem 1.5rem;
+  border: 2px solid #667eea;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  margin-top: 0.5rem;
+}
+
+.view-all-feedback:hover {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+}
+
+/* ========================================
+   FEEDBACK RESPONSIVE
+   ======================================== */
+@media (max-width: 992px) {
+  .feedback-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .feedback-form-wrapper {
+    padding: 1.5rem;
+  }
+
+  .feedback-form .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .feedback-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .feedback-stars {
+    font-size: 0.8rem;
+  }
+
+  .star-rating label {
+    font-size: 1.6rem;
+  }
+
+  .view-all-feedback {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .feedback-section {
+    padding: 2.5rem 0;
+  }
+
+  .feedback-form-wrapper {
+    padding: 1.2rem;
+  }
+
+  .feedback-header {
+    flex-wrap: wrap;
+  }
+
+  .feedback-title {
+    font-size: 0.95rem;
+  }
+
+  .star-rating label {
+    font-size: 1.4rem;
+  }
+
+  .feedback-card {
+    padding: 1rem;
+  }
+}
+/* ========================================
+   FEEDBACK / REVIEW SECTION
+   ======================================== */
+.feedback-section {
+  padding: 4rem 0;
+  background: linear-gradient(135deg, #f8fafc, #eef2f7);
+}
+
+.feedback-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+/* Feedback Form */
+.feedback-form-wrapper {
+  background: white;
+  border-radius: 24px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(102, 126, 234, 0.1);
+}
+
+.feedback-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.feedback-header i {
+  color: #f59e0b;
+  font-size: 1.1rem;
+}
+
+.feedback-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #0b2a3b;
+  margin-left: 0.5rem;
+}
+
+.feedback-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.feedback-form .form-group {
+  margin-bottom: 1rem;
+}
+
+.feedback-form .form-group label {
+  display: block;
+  font-weight: 500;
+  color: #0b2a3b;
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+}
+
+/* Star Rating */
+.rating-group {
+  margin: 1rem 0 1.5rem;
+}
+
+.rating-group label {
+  display: block;
+  font-weight: 500;
+  color: #0b2a3b;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.star-rating {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 0.2rem;
+}
+
+.star-rating input {
+  display: none;
+}
+
+.star-rating label {
+  font-size: 2rem;
+  color: #d1d5db;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.star-rating label:hover,
+.star-rating label:hover ~ label,
+.star-rating input:checked ~ label {
+  color: #f59e0b;
+  transform: scale(1.1);
+}
+
+.star-rating label i {
+  transition: all 0.2s ease;
+}
+
+.star-rating label:hover i {
+  transform: scale(1.2);
+}
+
+/* Checkbox */
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #667eea;
+  cursor: pointer;
+}
+
+.checkbox-label span {
+  user-select: none;
+}
+
+.feedback-submit {
+  width: 100%;
+  justify-content: center;
+  padding: 0.9rem;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+/* Recent Feedback */
+.recent-feedback h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #0b2a3b;
+  margin-bottom: 1.5rem;
+}
+
+.recent-feedback h3 i {
+  color: #667eea;
+  margin-right: 10px;
+}
+
+.feedback-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  border: 1px solid #eef2f7;
+  transition: all 0.3s ease;
+  animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.feedback-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.feedback-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.feedback-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar {
+  font-size: 2.2rem;
+  color: #667eea;
+}
+
+.feedback-user h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0b2a3b;
+  margin: 0;
+}
+
+.feedback-user span {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.feedback-stars {
+  color: #f59e0b;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.feedback-stars .far.fa-star {
+  color: #d1d5db;
+}
+
+.feedback-text {
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0.5rem 0 0.8rem;
+  font-style: italic;
+}
+
+.feedback-date {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* No Feedback */
+.no-feedback {
+  text-align: center;
+  padding: 2rem;
+  color: #94a3b8;
+}
+
+.no-feedback i {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+/* View All Button */
+.view-all-feedback {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #667eea;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.8rem 1.5rem;
+  border: 2px solid #667eea;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  margin-top: 0.5rem;
+  background: white;
+}
+
+.view-all-feedback:hover {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+}
+
+/* ========================================
+   FEEDBACK RESPONSIVE
+   ======================================== */
+@media (max-width: 992px) {
+  .feedback-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .feedback-form-wrapper {
+    padding: 1.5rem;
+  }
+
+  .feedback-form .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .feedback-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .feedback-stars {
+    font-size: 0.8rem;
+  }
+
+  .star-rating label {
+    font-size: 1.6rem;
+  }
+
+  .view-all-feedback {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .feedback-section {
+    padding: 2.5rem 0;
+  }
+
+  .feedback-form-wrapper {
+    padding: 1.2rem;
+  }
+
+  .feedback-header {
+    flex-wrap: wrap;
+  }
+
+  .feedback-title {
+    font-size: 0.95rem;
+  }
+
+  .star-rating label {
+    font-size: 1.4rem;
+  }
+
+  .feedback-card {
+    padding: 1rem;
+  }
+}

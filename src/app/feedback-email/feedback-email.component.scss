@@ -1,0 +1,398 @@
+/* ========================================
+   FEEDBACK EMAIL COMPONENT STYLES
+   ======================================== */
+
+.feedback-container {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  border: 1px solid #eef2f7;
+  font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif;
+}
+
+/* ===== HEADER ===== */
+.feedback-container h1 {
+  color: #0b2a3b;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  text-align: center;
+}
+
+.feedback-container > p {
+  color: #64748b;
+  font-size: 1rem;
+  text-align: center;
+  margin: 0 0 25px 0;
+  line-height: 1.6;
+}
+
+/* ===== MESSAGES ===== */
+.error-msg {
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  border-left: 4px solid #dc2626;
+  font-weight: 500;
+}
+
+.success-msg {
+  background: #d1fae5;
+  color: #065f46;
+  padding: 16px 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  border-left: 4px solid #34d399;
+  font-weight: 500;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.success-msg::before {
+  content: '✅';
+  font-size: 1.4rem;
+}
+
+/* ===== FORM ===== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ===== FORM GROUP ===== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #0b2a3b;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-group label .required {
+  color: #ef4444;
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+/* ===== INPUTS ===== */
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: #f8fafc;
+  font-family: inherit;
+  color: #1a2332;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+  background: #ffffff;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* ===== STAR RATING ===== */
+.rating-group .stars {
+  display: flex;
+  gap: 8px;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  padding: 4px 0;
+}
+
+.rating-group .stars label {
+  cursor: pointer;
+  font-size: 2rem;
+  padding: 0;
+  margin: 0;
+  opacity: 0.3;
+  transition: all 0.2s ease;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+}
+
+.rating-group .stars label:hover,
+.rating-group .stars label:hover ~ label,
+.rating-group .stars input:checked ~ label {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.rating-group .stars label input {
+  display: none;
+}
+
+.rating-text {
+  margin-top: 4px;
+  font-size: 1rem;
+  font-weight: 500;
+  min-height: 24px;
+  color: #475569;
+}
+
+/* ===== CONSENT ===== */
+.consent-group label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-weight: 400;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.consent-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #667eea;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+  margin: 0;
+}
+
+/* ===== BUTTONS ===== */
+button[type="submit"] {
+  padding: 14px 30px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  margin-top: 5px;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+}
+
+button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== BACK LINK ===== */
+a[routerLink="/"] {
+  display: inline-block;
+  padding: 12px 20px;
+  background: transparent;
+  color: #64748b;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  text-align: center;
+  margin-top: 0;
+}
+
+a[routerLink="/"]:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  color: #0b2a3b;
+}
+
+/* ===== FORM ACTIONS ===== */
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 5px;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+/* Tablets & Small Laptops */
+@media (max-width: 768px) {
+  .feedback-container {
+    margin: 20px;
+    padding: 25px 20px;
+  }
+
+  .feedback-container h1 {
+    font-size: 1.5rem;
+  }
+
+  .rating-group .stars label {
+    font-size: 1.7rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 10px 14px;
+    font-size: 0.95rem;
+  }
+
+  button[type="submit"] {
+    padding: 12px 20px;
+    font-size: 1rem;
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 480px) {
+  .feedback-container {
+    margin: 10px;
+    padding: 18px 15px;
+    border-radius: 14px;
+  }
+
+  .feedback-container h1 {
+    font-size: 1.25rem;
+  }
+
+  .feedback-container > p {
+    font-size: 0.9rem;
+  }
+
+  .form-group label {
+    font-size: 0.85rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    border-radius: 10px;
+  }
+
+  .rating-group .stars label {
+    font-size: 1.4rem;
+  }
+
+  .success-msg {
+    font-size: 0.95rem;
+    padding: 12px 16px;
+  }
+
+  button[type="submit"] {
+    padding: 10px 16px;
+    font-size: 0.95rem;
+    border-radius: 10px;
+  }
+
+  a[routerLink="/"] {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    border-radius: 10px;
+  }
+}
+
+/* Very Small Devices */
+@media (max-width: 360px) {
+  .feedback-container {
+    margin: 5px;
+    padding: 12px 10px;
+    border-radius: 10px;
+  }
+
+  .feedback-container h1 {
+    font-size: 1.1rem;
+  }
+
+  .rating-group .stars label {
+    font-size: 1.2rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+
+  button[type="submit"] {
+    padding: 8px 14px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.feedback-container {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.success-msg {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.error-msg {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+/* ========================================
+   PRINT STYLES
+   ======================================== */
+
+@media print {
+  .feedback-container {
+    box-shadow: none;
+    border: 1px solid #ddd;
+    margin: 20px auto;
+  }
+
+  button[type="submit"],
+  a[routerLink="/"] {
+    display: none;
+  }
+}
