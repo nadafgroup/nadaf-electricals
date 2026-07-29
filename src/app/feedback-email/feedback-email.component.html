@@ -1,76 +1,212 @@
-<div class="feedback-container">
-  <h1>📧 ईमेलद्वारे प्रतिक्रिया पाठवा</h1>
-  <p>आपली प्रतिक्रिया आम्हाला ईमेलद्वारे पाठवा.</p>
-  <!-- Debug Info -->
-  <div style="background: #f0f0f0; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 12px;">
-    <p><strong>Debug Info:</strong></p>
-    <p>Service ID: service_7ekl9sw</p>
-    <p>Admin Template: template_7ivshlm</p>
-    <p>Auto-Reply Template: template_2xm8pss</p>
-  </div>
+<!-- ========================================
+     PROFESSIONAL FEEDBACK PAGE
+     ======================================== -->
 
-  <div *ngIf="errorMessage" class="error-msg">{{ errorMessage }}</div>
-  <div *ngIf="isSuccess" class="success-msg">✅ धन्यवाद! आपली प्रतिक्रिया पाठवली गेली.</div>
-
-  <form (ngSubmit)="sendEmail()">
-    <div class="form-group">
-      <label>👤 नाव *</label>
-      <input type="text" [(ngModel)]="feedbackData.name" name="name" required />
+<div class="feedback-page">
+  <div class="feedback-container">
+    <!-- Header -->
+    <div class="feedback-header">
+      <div class="header-icon">
+        <i class="fas fa-comment-dots"></i>
+      </div>
+      <h1>📧 ग्राहक प्रतिक्रिया</h1>
+      <p class="header-subtitle">आपला अनुभव आम्हाला सांगा. आपली प्रतिक्रिया आमच्यासाठी महत्त्वाची आहे.</p>
+      <div class="header-line"></div>
     </div>
 
-    <div class="form-group">
-      <label>📱 मोबाईल *</label>
-      <input type="tel" [(ngModel)]="feedbackData.phone" name="phone" required />
-    </div>
-
-    <div class="form-group">
-      <label>📧 ईमेल</label>
-      <input type="email" [(ngModel)]="feedbackData.email" name="email" />
-    </div>
-
-    <div class="form-group">
-      <label>📍 शहर/गाव</label>
-      <input type="text" [(ngModel)]="feedbackData.location" name="location" />
-    </div>
-
-    <div class="form-group">
-      <label>⭐ रेटिंग *</label>
-      <div class="stars">
-        <label *ngFor="let star of [1,2,3,4,5]">
-          <input type="radio" name="rating" [value]="star" [(ngModel)]="feedbackData.rating" /> ⭐
-        </label>
+    <!-- Success Message -->
+    <div *ngIf="isSuccess" class="success-message">
+      <div class="success-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <div class="success-content">
+        <h3>✅ धन्यवाद!</h3>
+        <p>आपली प्रतिक्रिया यशस्वीरित्या पाठवली गेली.</p>
+        <p class="auto-reply-info" *ngIf="feedbackData.email">
+          📧 Auto-Reply आपल्या ईमेलवर ({{feedbackData.email}}) पाठवला गेला आहे.
+        </p>
       </div>
     </div>
 
-    <div class="form-group">
-      <label>🔧 सेवा</label>
-      <select [(ngModel)]="feedbackData.service" name="service">
-        <option value="">-- निवडा --</option>
-        <option>सबमर्सिबल पंप विक्री</option>
-        <option>बोअरवेल पंप बसविणे</option>
-        <option>सबमर्सिबल पंप दुरुस्ती</option>
-        <option>मोटार रिवाइंडिंग</option>
-        <option>इलेक्ट्रिकल ट्रबलशूटिंग</option>
-        <option>स्टार्टर पॅनेल दुरुस्ती</option>
-      </select>
+    <!-- Error Message -->
+    <div *ngIf="errorMessage" class="error-message">
+      <i class="fas fa-exclamation-circle"></i>
+      <span>{{ errorMessage }}</span>
     </div>
 
-    <div class="form-group">
-      <label>📝 संदेश *</label>
-      <textarea [(ngModel)]="feedbackData.message" name="message" rows="4" required></textarea>
-    </div>
+    <!-- Form -->
+    <form (ngSubmit)="sendEmail()" #feedbackForm="ngForm" class="feedback-form">
+      <div class="form-row">
+        <!-- Name -->
+        <div class="form-group">
+          <label for="name">
+            <i class="fas fa-user"></i> तुमचे नाव <span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="name" 
+            [(ngModel)]="feedbackData.name" 
+            name="name" 
+            placeholder="उदा. रवी पाटील" 
+            required 
+            class="form-control"
+          />
+        </div>
 
-    <div class="form-group">
-      <label>
-        <input type="checkbox" [(ngModel)]="feedbackData.consent" name="consent" />
-        मी माझी प्रतिक्रिया शेअर करण्यास सहमत आहे
-      </label>
-    </div>
+        <!-- Phone -->
+        <div class="form-group">
+          <label for="phone">
+            <i class="fas fa-phone-alt"></i> मोबाईल नंबर <span class="required">*</span>
+          </label>
+          <input 
+            type="tel" 
+            id="phone" 
+            [(ngModel)]="feedbackData.phone" 
+            name="phone" 
+            placeholder="उदा. 7798031251" 
+            required 
+            class="form-control"
+          />
+        </div>
+      </div>
 
-    <button type="submit" [disabled]="isSending">
-      {{ isSending ? '⏳ पाठवत आहे...' : '📤 ईमेल पाठवा' }}
-    </button>
+      <div class="form-row">
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">
+            <i class="fas fa-envelope"></i> ईमेल पत्ता
+          </label>
+          <input 
+            type="email" 
+            id="email" 
+            [(ngModel)]="feedbackData.email" 
+            name="email" 
+            placeholder="उदा. customer@gmail.com" 
+            class="form-control"
+          />
+          <small class="field-note">Auto-Reply साठी आवश्यक</small>
+        </div>
 
-    <a routerLink="/">⬅ मुख्य पानावर जा</a>
-  </form>
+        <!-- Location -->
+        <div class="form-group">
+          <label for="location">
+            <i class="fas fa-map-marker-alt"></i> शहर / गाव
+          </label>
+          <input 
+            type="text" 
+            id="location" 
+            [(ngModel)]="feedbackData.location" 
+            name="location" 
+            placeholder="उदा. शिरोळ, कोल्हापूर" 
+            class="form-control"
+          />
+        </div>
+      </div>
+
+      <!-- Service -->
+      <div class="form-group">
+        <label for="service">
+          <i class="fas fa-tools"></i> सेवा निवडा <span class="required">*</span>
+        </label>
+        <select id="service" [(ngModel)]="feedbackData.service" name="service" class="form-control" required>
+          <option value="">-- सेवा निवडा --</option>
+          <option value="सबमर्सिबल पंप विक्री">सबमर्सिबल पंप विक्री</option>
+          <option value="बोअरवेल पंप बसविणे">बोअरवेल पंप बसविणे</option>
+          <option value="सबमर्सिबल पंप दुरुस्ती">सबमर्सिबल पंप दुरुस्ती</option>
+          <option value="मोटार रिवाइंडिंग">मोटार रिवाइंडिंग</option>
+          <option value="इलेक्ट्रिकल ट्रबलशूटिंग">इलेक्ट्रिकल ट्रबलशूटिंग</option>
+          <option value="स्टार्टर पॅनेल दुरुस्ती">स्टार्टर पॅनेल दुरुस्ती</option>
+        </select>
+      </div>
+
+      <!-- Rating -->
+      <div class="form-group rating-group">
+        <label>
+          <i class="fas fa-star" style="color: #f59e0b;"></i> आमच्या सेवेला किती स्टार द्याल? <span class="required">*</span>
+        </label>
+        <div class="star-rating">
+          <input type="radio" name="rating" id="star5" value="5" [(ngModel)]="feedbackData.rating" />
+          <label for="star5" title="5 Stars - उत्कृष्ट!">
+            <i class="fas fa-star"></i>
+          </label>
+          
+          <input type="radio" name="rating" id="star4" value="4" [(ngModel)]="feedbackData.rating" />
+          <label for="star4" title="4 Stars - चांगले!">
+            <i class="fas fa-star"></i>
+          </label>
+          
+          <input type="radio" name="rating" id="star3" value="3" [(ngModel)]="feedbackData.rating" />
+          <label for="star3" title="3 Stars - ठीक आहे!">
+            <i class="fas fa-star"></i>
+          </label>
+          
+          <input type="radio" name="rating" id="star2" value="2" [(ngModel)]="feedbackData.rating" />
+          <label for="star2" title="2 Stars - सुधारणा आवश्यक!">
+            <i class="fas fa-star"></i>
+          </label>
+          
+          <input type="radio" name="rating" id="star1" value="1" [(ngModel)]="feedbackData.rating" />
+          <label for="star1" title="1 Star - खराब!">
+            <i class="fas fa-star"></i>
+          </label>
+        </div>
+        <div class="rating-text">
+          <span *ngIf="feedbackData.rating === 5">🌟 उत्कृष्ट! आम्हाला आनंद झाला.</span>
+          <span *ngIf="feedbackData.rating === 4">😊 चांगले! आम्ही सुधारत राहू.</span>
+          <span *ngIf="feedbackData.rating === 3">👍 ठीक आहे! आम्ही अधिक चांगले करू.</span>
+          <span *ngIf="feedbackData.rating === 2">😐 सुधारणा आवश्यक! आम्ही लक्ष देऊ.</span>
+          <span *ngIf="feedbackData.rating === 1">😞 खराब! आम्ही दुरुस्ती करू.</span>
+          <span *ngIf="!feedbackData.rating" class="rating-placeholder">⭐ कृपया रेटिंग द्या</span>
+        </div>
+      </div>
+
+      <!-- Message -->
+      <div class="form-group">
+        <label for="message">
+          <i class="fas fa-comment"></i> तुमचा अनुभव / संदेश <span class="required">*</span>
+        </label>
+        <textarea 
+          id="message" 
+          rows="5" 
+          [(ngModel)]="feedbackData.message" 
+          name="message" 
+          placeholder="कृपया तपशीलवार सांगा... आपला अनुभव कसा होता? आम्हाला आपली प्रतिक्रिया जाणून घ्यायला आवडेल." 
+          required 
+          class="form-control"
+        ></textarea>
+      </div>
+
+      <!-- Consent -->
+      <div class="form-group consent-group">
+        <label class="checkbox-label">
+          <input type="checkbox" [(ngModel)]="feedbackData.consent" name="consent" />
+          <span>मी माझी प्रतिक्रिया सार्वजनिकरित्या शेअर करण्यास सहमत आहे</span>
+        </label>
+      </div>
+
+      <!-- Buttons -->
+      <div class="form-actions">
+        <button type="submit" class="btn-submit" [disabled]="isSending">
+          <i class="fas" [ngClass]="isSending ? 'fa-spinner fa-spin' : 'fa-paper-plane'"></i>
+          {{ isSending ? 'पाठवत आहे...' : 'प्रतिक्रिया पाठवा' }}
+        </button>
+        <a routerLink="/" class="btn-back">
+          <i class="fas fa-arrow-left"></i> मुख्य पानावर जा
+        </a>
+      </div>
+
+      <!-- Trust Badge -->
+      <div class="trust-badge">
+        <span><i class="fas fa-lock"></i> सुरक्षित</span>
+        <span><i class="fas fa-shield-alt"></i> गोपनीय</span>
+        <span><i class="fas fa-clock"></i> जलद प्रतिसाद</span>
+      </div>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <div class="feedback-footer">
+    <p>© 2026 नदाफ इलेक्ट्रिकल • विश्वासार्ह सेवा, उत्कृष्ट गुणवत्ता</p>
+    <p class="footer-contact">📞 7798031251 • 📧 nadafgroup.in@gmail.com</p>
+  </div>
 </div>
