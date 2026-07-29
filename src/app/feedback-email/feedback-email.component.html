@@ -1,6 +1,13 @@
 <div class="feedback-container">
   <h1>📧 ईमेलद्वारे प्रतिक्रिया पाठवा</h1>
   <p>आपली प्रतिक्रिया आम्हाला ईमेलद्वारे पाठवा.</p>
+  <!-- Debug Info -->
+  <div style="background: #f0f0f0; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 12px;">
+    <p><strong>Debug Info:</strong></p>
+    <p>Service ID: service_7ekl9sw</p>
+    <p>Admin Template: template_7ivshlm</p>
+    <p>Auto-Reply Template: template_2xm8pss</p>
+  </div>
 
   <div *ngIf="errorMessage" class="error-msg">{{ errorMessage }}</div>
   <div *ngIf="isSuccess" class="success-msg">✅ धन्यवाद! आपली प्रतिक्रिया पाठवली गेली.</div>

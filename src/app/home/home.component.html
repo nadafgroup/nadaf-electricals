@@ -464,7 +464,7 @@
     <div class="title-line"></div>
     <p class="section-desc">आपल्या पंपाच्या समस्येसाठी आजच संपर्क करा</p>
   </div>
-
+  
   <div class="contact-grid">
     <div class="contact-info">
       <div class="contact-item">
@@ -474,7 +474,7 @@
           <p>इलेक्ट्रिकल अभियंता</p>
         </div>
       </div>
-
+      
       <div class="contact-item">
         <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
         <div>
@@ -482,7 +482,7 @@
           <a href="tel:7798031251">7798031251</a>
         </div>
       </div>
-
+      
       <div class="contact-item">
         <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
         <div>
@@ -490,7 +490,7 @@
           <a href="https://wa.me/917798031251" target="_blank">7798031251</a>
         </div>
       </div>
-
+      
       <div class="contact-item">
         <div class="contact-icon"><i class="fas fa-envelope"></i></div>
         <div>
@@ -498,7 +498,7 @@
           <a href="mailto:nadafgroup.in&#64;gmail.com">nadafgroup.in&#64;gmail.com</a>
         </div>
       </div>
-
+      
       <div class="contact-item">
         <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
         <div>
@@ -506,7 +506,7 @@
           <p>नांदणी, शिरोळ, कोल्हापूर. 416102</p>
         </div>
       </div>
-
+      
       <div class="contact-social">
         <a href="https://wa.me/917798031251" target="_blank" class="social-circle"><i class="fab fa-whatsapp"></i></a>
         <a href="#" class="social-circle"><i class="fab fa-instagram"></i></a>
@@ -514,41 +514,49 @@
         <a href="tel:7798031251" class="social-circle"><i class="fas fa-phone-alt"></i></a>
       </div>
     </div>
-
+    
     <div class="contact-form-wrapper">
       <h3><i class="fas fa-paper-plane"></i> संदेश पाठवा</h3>
-      <form class="contact-form">
+      
+      <!-- Success Message -->
+      <div *ngIf="contactSuccess" class="contact-success">
+        <i class="fas fa-check-circle"></i>
+        <p>✅ धन्यवाद! आपला संदेश यशस्वीरित्या पाठवला गेला. आम्ही लवकरच आपल्याशी संपर्क साधू.</p>
+      </div>
+      
+      <form class="contact-form" #contactForm="ngForm" (ngSubmit)="sendContactEmail()">
         <div class="form-group">
           <i class="fas fa-user"></i>
-          <input type="text" placeholder="तुमचे नाव" required />
+          <input type="text" [(ngModel)]="contactData.name" name="contactName" placeholder="तुमचे नाव" required />
         </div>
         <div class="form-group">
           <i class="fas fa-phone-alt"></i>
-          <input type="tel" placeholder="मोबाईल नंबर" required />
+          <input type="tel" [(ngModel)]="contactData.phone" name="contactPhone" placeholder="मोबाईल नंबर" required />
         </div>
         <div class="form-group">
           <i class="fas fa-envelope"></i>
-          <input type="email" placeholder="ईमेल" />
+          <input type="email" [(ngModel)]="contactData.email" name="contactEmail" placeholder="ईमेल" />
         </div>
         <div class="form-group">
           <i class="fas fa-tools"></i>
-          <select required>
+          <select [(ngModel)]="contactData.service" name="contactService" required>
             <option value="">सेवा निवडा...</option>
-            <option>सबमर्सिबल पंप विक्री</option>
-            <option>बोअरवेल पंप बसविणे</option>
-            <option>सबमर्सिबल पंप दुरुस्ती</option>
-            <option>मोटार रिवाइंडिंग</option>
-            <option>इलेक्ट्रिकल ट्रबलशूटिंग</option>
-            <option>स्टार्टर पॅनेल दुरुस्ती</option>
+            <option value="सबमर्सिबल पंप विक्री">सबमर्सिबल पंप विक्री</option>
+            <option value="बोअरवेल पंप बसविणे">बोअरवेल पंप बसविणे</option>
+            <option value="सबमर्सिबल पंप दुरुस्ती">सबमर्सिबल पंप दुरुस्ती</option>
+            <option value="मोटार रिवाइंडिंग">मोटार रिवाइंडिंग</option>
+            <option value="इलेक्ट्रिकल ट्रबलशूटिंग">इलेक्ट्रिकल ट्रबलशूटिंग</option>
+            <option value="स्टार्टर पॅनेल दुरुस्ती">स्टार्टर पॅनेल दुरुस्ती</option>
           </select>
         </div>
         <div class="form-group">
           <i class="fas fa-comment"></i>
-          <textarea rows="4" placeholder="तुमचा संदेश..."></textarea>
+          <textarea rows="4" [(ngModel)]="contactData.message" name="contactMessage" placeholder="तुमचा संदेश..." required></textarea>
         </div>
-        <button type="submit" class="btn-primary btn-block">
+        <button type="submit" class="btn-primary btn-block" [disabled]="isContactSending">
           <span class="btn-shine"></span>
-          <i class="fas fa-paper-plane"></i> संदेश पाठवा
+          <i class="fas" [ngClass]="isContactSending ? 'fa-spinner fa-spin' : 'fa-paper-plane'"></i>
+          {{ isContactSending ? 'पाठवत आहे...' : 'संदेश पाठवा' }}
         </button>
       </form>
     </div>

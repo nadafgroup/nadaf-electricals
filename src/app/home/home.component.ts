@@ -1,20 +1,40 @@
 ﻿import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
+import emailjs from '@emailjs/browser';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
 export class HomeComponent {
+  // ========================================
+  // NAVIGATION PROPERTIES
+  // ========================================
   isMenuOpen: boolean = false;
   showScrollTop: boolean = false;
   isScrolled: boolean = false;
 
-  // Feedback data
+  // ========================================
+  // CONTACT FORM DATA
+  // ========================================
+  contactData = {
+    name: '',
+    phone: '',
+    email: '',
+    service: '',
+    message: ''
+  };
+  isContactSending: boolean = false;
+  contactSuccess: boolean = false;
+
+  // ========================================
+  // FEEDBACK DATA
+  // ========================================
   feedbacks: any[] = [
     {
       name: 'रवी पाटील',
@@ -39,16 +59,101 @@ export class HomeComponent {
     }
   ];
 
-  // ✅ Helper methods for star ratings
-  getStars(rating: number): number[] {
-    return Array(rating).fill(0);
+  // ========================================
+  // EMAILJS CREDENTIALS
+  // ========================================
+  private readonly EMAILJS_PUBLIC_KEY = '8ArkQ8zQwZvvvu5a1';
+  private readonly EMAILJS_SERVICE_ID = 'service_7ekl9sw';
+  private readonly CONTACT_TEMPLATE_ID = 'template_7ivshlm';
+
+  // ========================================
+  // CONSTRUCTOR
+  // ========================================
+  constructor() {
+    emailjs.init(this.EMAILJS_PUBLIC_KEY);
+    console.log('✅ EmailJS initialized for contact form!');
   }
 
-  getEmptyStars(rating: number): number[] {
-    return Array(5 - rating).fill(0);
+  // ========================================
+  // SEND CONTACT EMAIL
+  // ========================================
+  async sendContactEmail(): Promise<void> {
+    if (this.isContactSending) return;
+
+    // Validation
+    if (!this.contactData.name || !this.contactData.phone || !this.contactData.message) {
+      alert('⚠️ कृपया सर्व आवश्यक फील्ड भरा.');
+      return;
+    }
+
+    if (!this.contactData.service) {
+      alert('⚠️ कृपया सेवा निवडा.');
+      return;
+    }
+
+    this.isContactSending = true;
+    this.contactSuccess = false;
+
+    try {
+      const currentDate = new Date().toLocaleString('mr-IN', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+
+      const contactParams = {
+        user_name: this.contactData.name,
+        user_phone: this.contactData.phone,
+        user_email: this.contactData.email || 'Not provided',
+        user_location: 'Contact Form',
+        user_rating: 'N/A',
+        user_service: this.contactData.service,
+        user_message: this.contactData.message,
+        user_consent: 'होय ✅',
+        submission_date: currentDate,
+        to_email: 'nadafgroup.in@gmail.com'
+      };
+
+      console.log('📧 Sending contact email...', contactParams);
+
+      await emailjs.send(
+        this.EMAILJS_SERVICE_ID,
+        this.CONTACT_TEMPLATE_ID,
+        contactParams,
+        this.EMAILJS_PUBLIC_KEY
+      );
+
+      console.log('✅ Contact email sent!');
+      this.contactSuccess = true;
+
+      setTimeout(() => {
+        this.resetContactForm();
+      }, 3000);
+
+    } catch (error: any) {
+      console.error('❌ Contact email error:', error);
+      alert('⚠️ संदेश पाठवताना त्रुटी आली. कृपया पुन्हा प्रयत्न करा.');
+    } finally {
+      this.isContactSending = false;
+    }
   }
 
-  // ===== Navigation =====
+  resetContactForm(): void {
+    this.contactData = {
+      name: '',
+      phone: '',
+      email: '',
+      service: '',
+      message: ''
+    };
+    this.contactSuccess = false;
+  }
+
+  // ========================================
+  // NAVIGATION METHODS
+  // ========================================
   toggleMenu(): void {
     this.isMenuOpen = !this.isMenuOpen;
     if (this.isMenuOpen) {
@@ -81,7 +186,20 @@ export class HomeComponent {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // ===== Submit Feedback =====
+  // ========================================
+  // FEEDBACK STAR RATING HELPERS
+  // ========================================
+  getStars(rating: number): number[] {
+    return Array(rating).fill(0);
+  }
+
+  getEmptyStars(rating: number): number[] {
+    return Array(5 - rating).fill(0);
+  }
+
+  // ========================================
+  // SUBMIT FEEDBACK
+  // ========================================
   submitFeedback(event: Event): void {
     event.preventDefault();
     
