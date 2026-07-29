@@ -120,45 +120,79 @@
       </div>
 
       <!-- Rating -->
-      <div class="form-group rating-group">
-        <label>
-          <i class="fas fa-star" style="color: #f59e0b;"></i> आमच्या सेवेला किती स्टार द्याल? <span class="required">*</span>
-        </label>
-        <div class="star-rating">
-          <input type="radio" name="rating" id="star5" value="5" [(ngModel)]="feedbackData.rating" />
-          <label for="star5" title="5 Stars - उत्कृष्ट!">
-            <i class="fas fa-star"></i>
-          </label>
-          
-          <input type="radio" name="rating" id="star4" value="4" [(ngModel)]="feedbackData.rating" />
-          <label for="star4" title="4 Stars - चांगले!">
-            <i class="fas fa-star"></i>
-          </label>
-          
-          <input type="radio" name="rating" id="star3" value="3" [(ngModel)]="feedbackData.rating" />
-          <label for="star3" title="3 Stars - ठीक आहे!">
-            <i class="fas fa-star"></i>
-          </label>
-          
-          <input type="radio" name="rating" id="star2" value="2" [(ngModel)]="feedbackData.rating" />
-          <label for="star2" title="2 Stars - सुधारणा आवश्यक!">
-            <i class="fas fa-star"></i>
-          </label>
-          
-          <input type="radio" name="rating" id="star1" value="1" [(ngModel)]="feedbackData.rating" />
-          <label for="star1" title="1 Star - खराब!">
-            <i class="fas fa-star"></i>
-          </label>
-        </div>
-        <div class="rating-text">
-          <span *ngIf="feedbackData.rating === 5">🌟 उत्कृष्ट! आम्हाला आनंद झाला.</span>
-          <span *ngIf="feedbackData.rating === 4">😊 चांगले! आम्ही सुधारत राहू.</span>
-          <span *ngIf="feedbackData.rating === 3">👍 ठीक आहे! आम्ही अधिक चांगले करू.</span>
-          <span *ngIf="feedbackData.rating === 2">😐 सुधारणा आवश्यक! आम्ही लक्ष देऊ.</span>
-          <span *ngIf="feedbackData.rating === 1">😞 खराब! आम्ही दुरुस्ती करू.</span>
-          <span *ngIf="!feedbackData.rating" class="rating-placeholder">⭐ कृपया रेटिंग द्या</span>
-        </div>
+<div class="form-group rating-group">
+  <label class="rating-label">
+    <i class="fas fa-star" style="color: #f59e0b;"></i> 
+    आमच्या सेवेला किती स्टार द्याल? 
+    <span class="required">*</span>
+  </label>
+  
+  <div class="star-rating-wrapper">
+    <div class="star-rating">
+      <input type="radio" name="rating" id="star5" value="5" [(ngModel)]="feedbackData.rating" />
+      <label for="star5" title="5 Stars - उत्कृष्ट!">
+        <i class="fas fa-star"></i>
+        <span class="star-label">उत्कृष्ट</span>
+      </label>
+      
+      <input type="radio" name="rating" id="star4" value="4" [(ngModel)]="feedbackData.rating" />
+      <label for="star4" title="4 Stars - चांगले!">
+        <i class="fas fa-star"></i>
+        <span class="star-label">चांगले</span>
+      </label>
+      
+      <input type="radio" name="rating" id="star3" value="3" [(ngModel)]="feedbackData.rating" />
+      <label for="star3" title="3 Stars - ठीक आहे!">
+        <i class="fas fa-star"></i>
+        <span class="star-label">ठीक आहे</span>
+      </label>
+      
+      <input type="radio" name="rating" id="star2" value="2" [(ngModel)]="feedbackData.rating" />
+      <label for="star2" title="2 Stars - सुधारणा आवश्यक!">
+        <i class="fas fa-star"></i>
+        <span class="star-label">सुधारणा</span>
+      </label>
+      
+      <input type="radio" name="rating" id="star1" value="1" [(ngModel)]="feedbackData.rating" />
+      <label for="star1" title="1 Star - खराब!">
+        <i class="fas fa-star"></i>
+        <span class="star-label">खराब</span>
+      </label>
+    </div>
+    
+    <!-- Rating Feedback Message -->
+    <div class="rating-feedback">
+      <div class="rating-emoji">
+        <span *ngIf="feedbackData.rating === 5">🌟</span>
+        <span *ngIf="feedbackData.rating === 4">😊</span>
+        <span *ngIf="feedbackData.rating === 3">👍</span>
+        <span *ngIf="feedbackData.rating === 2">😐</span>
+        <span *ngIf="feedbackData.rating === 1">😞</span>
+        <span *ngIf="!feedbackData.rating">⭐</span>
       </div>
+      <div class="rating-message">
+        <span *ngIf="feedbackData.rating === 5" class="rating-excellent">
+          <strong>उत्कृष्ट!</strong> आम्हाला आनंद झाला की आपणास आमची सेवा आवडली.
+        </span>
+        <span *ngIf="feedbackData.rating === 4" class="rating-good">
+          <strong>चांगले!</strong> आम्ही आपली सेवा अधिक सुधारत राहू.
+        </span>
+        <span *ngIf="feedbackData.rating === 3" class="rating-okay">
+          <strong>ठीक आहे!</strong> आम्ही आपली सूचना विचारात घेऊ.
+        </span>
+        <span *ngIf="feedbackData.rating === 2" class="rating-poor">
+          <strong>सुधारणा आवश्यक!</strong> आम्ही आपल्या सूचनेनुसार सुधारणा करू.
+        </span>
+        <span *ngIf="feedbackData.rating === 1" class="rating-bad">
+          <strong>क्षमस्व!</strong> आम्ही आपली समस्या लवकरात लवकर सोडवू.
+        </span>
+        <span *ngIf="!feedbackData.rating" class="rating-placeholder">
+          ⭐ कृपया वरील स्टार वर क्लिक करून रेटिंग द्या
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
 
       <!-- Message -->
       <div class="form-group">
@@ -207,6 +241,6 @@
   <!-- Footer -->
   <div class="feedback-footer">
     <p>© 2026 नदाफ इलेक्ट्रिकल • विश्वासार्ह सेवा, उत्कृष्ट गुणवत्ता</p>
-    <p class="footer-contact">📞 7798031251 • 📧 nadafgroup.in@gmail.com</p>
+    <p class="footer-contact">📞 7798031251 • 📧 nadafgroup.in&#64;gmail.com</p>
   </div>
 </div>
