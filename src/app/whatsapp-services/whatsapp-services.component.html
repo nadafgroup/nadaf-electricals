@@ -5,9 +5,16 @@
 <div class="whatsapp-services-page">
   <div class="whatsapp-container">
     
+    <!-- Back Button -->
+    <div class="back-button">
+      <a routerLink="/" class="btn-back" aria-label="मुख्य पानावर जा">
+        <i class="fas fa-arrow-left" aria-hidden="true"></i> मुख्य पानावर जा
+      </a>
+    </div>
+
     <!-- Header -->
     <div class="whatsapp-header">
-      <div class="header-icon">
+      <div class="header-icon" aria-hidden="true">
         <i class="fab fa-whatsapp"></i>
       </div>
       <h1>💬 WhatsApp सेवा</h1>
@@ -18,29 +25,37 @@
     <!-- WhatsApp Number -->
     <div class="whatsapp-number-section">
       <div class="number-card">
-        <i class="fab fa-whatsapp"></i>
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
         <span class="number-label">आमचा WhatsApp नंबर</span>
         <span class="number-value">7798031251</span>
-        <a href="https://wa.me/917798031251" target="_blank" class="whatsapp-direct-btn">
-          <i class="fab fa-whatsapp"></i> आता संपर्क करा
+        <a href="https://wa.me/917798031251" 
+           target="_blank" 
+           class="whatsapp-direct-btn"
+           aria-label="WhatsApp वर आता संपर्क करा">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> आता संपर्क करा
         </a>
       </div>
     </div>
 
     <!-- Services Grid -->
     <div class="services-section">
-      <h2 class="section-title"><i class="fas fa-tools"></i> सेवा निवडा</h2>
+      <h2 class="section-title"><i class="fas fa-tools" aria-hidden="true"></i> सेवा निवडा</h2>
       <p class="section-desc">खालील सेवांपैकी एक निवडा आणि थेट WhatsApp वर संपर्क करा</p>
       
       <div class="services-grid">
-        <div class="service-card" *ngFor="let service of services" (click)="selectService(service)">
-          <div class="service-icon" [style.background]="service.color">
+        <div class="service-card" 
+             *ngFor="let service of services" 
+             (click)="selectService(service)"
+             role="button"
+             tabindex="0"
+             (keydown.enter)="selectService(service)">
+          <div class="service-icon" [style.background]="service.color" aria-hidden="true">
             <i [class]="service.icon"></i>
           </div>
           <h3>{{ service.name }}</h3>
           <p>{{ service.description }}</p>
           <div class="service-select-btn">
-            <i class="fas fa-arrow-right"></i> WhatsApp वर संपर्क करा
+            <i class="fas fa-arrow-right" aria-hidden="true"></i> WhatsApp वर संपर्क करा
           </div>
         </div>
       </div>
@@ -49,13 +64,15 @@
     <!-- Selected Service Chat -->
     <div class="chat-section" *ngIf="selectedService">
       <div class="chat-header">
-        <h3><i class="fab fa-whatsapp" style="color: #25d366;"></i> WhatsApp वर संदेश पाठवा</h3>
-        <button class="close-chat" (click)="closeChat()"><i class="fas fa-times"></i></button>
+        <h3><i class="fab fa-whatsapp" aria-hidden="true" style="color: #25d366;"></i> WhatsApp वर संदेश पाठवा</h3>
+        <button class="close-chat" (click)="closeChat()" aria-label="चॅट विंडो बंद करा">
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
       </div>
       
       <div class="chat-body">
         <div class="service-info">
-          <div class="service-icon-small" [style.background]="selectedService.color">
+          <div class="service-icon-small" [style.background]="selectedService.color" aria-hidden="true">
             <i [class]="selectedService.icon"></i>
           </div>
           <div>
@@ -67,7 +84,9 @@
         <div class="message-templates">
           <p><strong>📝 त्वरित संदेश निवडा:</strong></p>
           <div class="template-buttons">
-            <button class="template-btn" *ngFor="let template of messageTemplates" (click)="sendWhatsAppMessage(selectedService, template)">
+            <button class="template-btn" 
+                    *ngFor="let template of messageTemplates" 
+                    (click)="sendWhatsAppMessage(selectedService, template)">
               {{ template }}
             </button>
           </div>
@@ -76,9 +95,14 @@
         <div class="custom-message">
           <p><strong>✏️ किंवा आपला स्वतःचा संदेश लिहा:</strong></p>
           <div class="message-input-group">
-            <textarea [(ngModel)]="customMessage" rows="3" placeholder="आपला संदेश येथे लिहा..."></textarea>
-            <button class="send-btn" (click)="sendCustomMessage(selectedService)">
-              <i class="fab fa-whatsapp"></i> WhatsApp वर पाठवा
+            <textarea [(ngModel)]="customMessage" 
+                      rows="3" 
+                      placeholder="आपला संदेश येथे लिहा..."
+                      aria-label="आपला संदेश"></textarea>
+            <button class="send-btn" 
+                    (click)="sendCustomMessage(selectedService)"
+                    aria-label="WhatsApp वर संदेश पाठवा">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp वर पाठवा
             </button>
           </div>
         </div>
@@ -87,10 +111,15 @@
 
     <!-- Quick Links -->
     <div class="quick-links-section">
-      <h3><i class="fas fa-bolt"></i> त्वरित WhatsApp संपर्क</h3>
+      <h3><i class="fas fa-bolt" aria-hidden="true"></i> त्वरित WhatsApp संपर्क</h3>
       <div class="quick-links-grid">
-        <div class="quick-link" *ngFor="let quick of quickLinks" (click)="sendDirectMessage(quick)">
-          <i [class]="quick.icon"></i>
+        <div class="quick-link" 
+             *ngFor="let quick of quickLinks" 
+             (click)="sendDirectMessage(quick)"
+             role="button"
+             tabindex="0"
+             (keydown.enter)="sendDirectMessage(quick)">
+          <i [class]="quick.icon" aria-hidden="true"></i>
           <span>{{ quick.label }}</span>
         </div>
       </div>
@@ -98,25 +127,25 @@
 
     <!-- Benefits -->
     <div class="benefits-section">
-      <h3><i class="fas fa-star" style="color: #f59e0b;"></i> WhatsApp सेवेचे फायदे</h3>
+      <h3><i class="fas fa-star" aria-hidden="true" style="color: #f59e0b;"></i> WhatsApp सेवेचे फायदे</h3>
       <div class="benefits-grid">
         <div class="benefit-item">
-          <div class="benefit-icon"><i class="fas fa-clock"></i></div>
+          <div class="benefit-icon" aria-hidden="true"><i class="fas fa-clock"></i></div>
           <h4>जलद प्रतिसाद</h4>
           <p>तात्काळ WhatsApp प्रतिसाद</p>
         </div>
         <div class="benefit-item">
-          <div class="benefit-icon"><i class="fas fa-image"></i></div>
+          <div class="benefit-icon" aria-hidden="true"><i class="fas fa-image"></i></div>
           <h4>फोटो पाठवा</h4>
           <p>पंपाचा फोटो पाठवा</p>
         </div>
         <div class="benefit-item">
-          <div class="benefit-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="benefit-icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></div>
           <h4>लोकेशन शेअर</h4>
           <p>तुमचे स्थान शेअर करा</p>
         </div>
         <div class="benefit-item">
-          <div class="benefit-icon"><i class="fas fa-video"></i></div>
+          <div class="benefit-icon" aria-hidden="true"><i class="fas fa-video"></i></div>
           <h4>व्हिडिओ कॉल</h4>
           <p>व्हिडिओ कॉल समर्थन</p>
         </div>
@@ -129,10 +158,4 @@
       <p class="footer-contact">📞 7798031251 • 📧 nadafgroup.in&#64;gmail.com</p>
     </div>
   </div>
-</div>
-<!-- Back Button -->
-<div class="back-button">
-  <a routerLink="/" class="btn-back">
-    <i class="fas fa-arrow-left"></i> मुख्य पानावर जा
-  </a>
 </div>

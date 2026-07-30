@@ -1910,3 +1910,39 @@ $shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
     transform: translateY(0);
   }
 }
+/* ===== BREADCRUMB ===== */
+.breadcrumb-section {
+  background: #f8fafc;
+  padding: 12px 0;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.breadcrumb-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.breadcrumb-home {
+  color: #1a3a4a;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.breadcrumb-home:hover {
+  color: #d4a853;
+}
+
+.breadcrumb-separator {
+  color: #94a3b8;
+}
+
+.breadcrumb-current {
+  color: #64748b;
+}

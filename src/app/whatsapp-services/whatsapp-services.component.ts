@@ -153,7 +153,6 @@ export class WhatsappServicesComponent {
     } else if (quick.action === 'email') {
       window.location.href = 'mailto:nadafgroup.in@gmail.com';
     } else if (quick.action === 'address') {
-      // Show address or open maps
       alert('📍 नांदणी, शिरोळ, कोल्हापूर. 416102');
     }
   }

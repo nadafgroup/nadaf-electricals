@@ -1,49 +1,63 @@
 <!-- ========================================
-     NADAFF ELECTRICALS - HOME PAGE
+     NADAFF ELECTRICALS - COMPLETE HOME PAGE
      ======================================== -->
 
 <!-- ===== WHATSAPP FLOAT BUTTON ===== -->
-<a routerLink="/whatsapp-services" class="whatsapp-float" aria-label="WhatsApp Services">
-  <i class="fab fa-whatsapp"></i>
+<a routerLink="/whatsapp-services" 
+   class="whatsapp-float" 
+   aria-label="WhatsApp सेवा पृष्ठावर जा">
+  <i class="fab fa-whatsapp" aria-hidden="true"></i>
   <span class="whatsapp-tooltip">WhatsApp</span>
 </a>
 
 <!-- ===== SCROLL TOP BUTTON ===== -->
-<button class="scroll-top" [class.show]="showScrollTop" (click)="scrollToTop()" aria-label="Scroll to top">
-  <i class="fas fa-arrow-up"></i>
+<button class="scroll-top" 
+        [class.show]="showScrollTop" 
+        (click)="scrollToTop()" 
+        aria-label="पृष्ठाच्या वर जा">
+  <i class="fas fa-arrow-up" aria-hidden="true"></i>
 </button>
 
 <!-- ===== NAVIGATION ===== -->
-<nav class="navbar" [class.nav-scrolled]="isScrolled">
+<nav class="navbar" [class.nav-scrolled]="isScrolled" aria-label="मुख्य मेन्यू">
   <div class="nav-container">
     <div class="nav-logo">
-      <div class="logo-icon">
-        <i class="fas fa-bolt"></i>
+      <div class="logo-icon" aria-label="नदाफ इलेक्ट्रिकल्स लोगो">
+        <i class="fas fa-bolt" aria-hidden="true"></i>
       </div>
       <span class="logo-text">नदाफ <span class="logo-highlight">इलेक्ट्रिकल्स</span></span>
     </div>
     
-    <div class="hamburger" [class.active]="isMenuOpen" (click)="toggleMenu()">
+    <button class="hamburger" 
+            [class.active]="isMenuOpen" 
+            (click)="toggleMenu()" 
+            aria-label="मेन्यू टॉगल करा">
       <span></span>
       <span></span>
       <span></span>
-    </div>
+    </button>
     
-    <ul class="nav-menu" [class.active]="isMenuOpen">
-      <li><a href="#home" (click)="closeMenu()">मुख्य</a></li>
-      <li><a href="#services" (click)="closeMenu()">सेवा</a></li>
-      <li><a href="#about" (click)="closeMenu()">आमच्याबद्दल</a></li>
-      <li><a href="#testimonials" (click)="closeMenu()">प्रतिसाद</a></li>
-      <li><a href="#feedback" (click)="closeMenu()">प्रतिक्रिया</a></li>
-      <li><a routerLink="/whatsapp-services" (click)="closeMenu()" class="nav-whatsapp-link">
-        <i class="fab fa-whatsapp"></i> WhatsApp
+    <ul class="nav-menu" [class.active]="isMenuOpen" role="navigation">
+      <li><a href="#home" (click)="closeMenu()" aria-label="मुख्य पान">मुख्य</a></li>
+      <li><a href="#services" (click)="closeMenu()" aria-label="सेवा पहा">सेवा</a></li>
+      <li><a href="#about" (click)="closeMenu()" aria-label="आमच्याबद्दल जाणून घ्या">आमच्याबद्दल</a></li>
+      <li><a href="#testimonials" (click)="closeMenu()" aria-label="ग्राहक प्रतिसाद">प्रतिसाद</a></li>
+      <li><a href="#feedback" (click)="closeMenu()" aria-label="प्रतिक्रिया द्या">प्रतिक्रिया</a></li>
+      <li><a routerLink="/whatsapp-services" 
+             (click)="closeMenu()" 
+             class="nav-whatsapp-link"
+             aria-label="WhatsApp सेवा पृष्ठ">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
       </a></li>
-      <li><a href="#contact" class="nav-cta" (click)="closeMenu()">
-        <i class="fas fa-phone"></i> संपर्क
+      <li><a href="#contact" class="nav-cta" (click)="closeMenu()" aria-label="संपर्क करा">
+        <i class="fas fa-phone" aria-hidden="true"></i> संपर्क
       </a></li>
       <li class="nav-whatsapp-mobile">
-        <a routerLink="/whatsapp-services" (click)="closeMenu()" class="nav-cta-whatsapp">
-          <i class="fab fa-whatsapp"></i> WhatsApp
+        <a routerLink="/whatsapp-services" 
+           (click)="closeMenu()" 
+           class="nav-cta-whatsapp"
+           aria-label="WhatsApp सेवा">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
         </a>
       </li>
     </ul>
@@ -51,14 +65,14 @@
 </nav>
 
 <!-- ===== HERO SECTION ===== -->
-<section class="hero" id="home">
+<section class="hero" id="home" aria-label="मुख्य पान - नदाफ इलेक्ट्रिकल्स">
   <div class="hero-pattern"></div>
   <div class="hero-overlay"></div>
   
   <div class="hero-content">
     <div class="hero-text">
       <div class="hero-badge">
-        <span class="badge-icon"><i class="fas fa-award"></i></span>
+        <span class="badge-icon" aria-hidden="true"><i class="fas fa-award"></i></span>
         विश्वासार्ह सेवा • १०+ वर्षे अनुभव
       </div>
       
@@ -68,7 +82,7 @@
       
       <div class="hero-divider">
         <span class="divider-line"></span>
-        <span class="divider-icon"><i class="fas fa-bolt"></i></span>
+        <span class="divider-icon" aria-hidden="true"><i class="fas fa-bolt"></i></span>
         <span class="divider-line"></span>
       </div>
       
@@ -78,41 +92,41 @@
       
       <div class="engineer-profile">
         <div class="engineer-badge">
-          <i class="fas fa-user-cog"></i>
+          <i class="fas fa-user-cog" aria-hidden="true"></i>
           <span>इलेक्ट्रिकल अभियंता</span>
         </div>
         <div class="engineer-name">साकीब चांदसो नदाफ</div>
         <div class="engineer-contact-info">
-          <span><i class="fas fa-phone-alt"></i> 7798031251</span>
-          <span><i class="fas fa-map-marker-alt"></i> नांदणी, शिरोळ, कोल्हापूर</span>
+          <span><i class="fas fa-phone-alt" aria-hidden="true"></i> 7798031251</span>
+          <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> नांदणी, शिरोळ, कोल्हापूर</span>
         </div>
         <div class="engineer-actions">
-          <a href="tel:7798031251" class="btn-call">
-            <i class="fas fa-phone-alt"></i> कॉल करा
+          <a href="tel:7798031251" class="btn-call" aria-label="फोन कॉल करा - ७७९८०३१२५१">
+            <i class="fas fa-phone-alt" aria-hidden="true"></i> कॉल करा
           </a>
-          <a routerLink="/whatsapp-services" class="btn-whatsapp-hero">
-            <i class="fab fa-whatsapp"></i> WhatsApp
+          <a routerLink="/whatsapp-services" class="btn-whatsapp-hero" aria-label="WhatsApp सेवा पृष्ठ">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
           </a>
         </div>
       </div>
       
       <div class="trust-indicators">
         <div class="trust-item">
-          <div class="trust-icon"><i class="fas fa-shield-alt"></i></div>
+          <div class="trust-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
           <div>
             <span class="trust-number">10+</span>
             <span class="trust-label">वर्षे अनुभव</span>
           </div>
         </div>
         <div class="trust-item">
-          <div class="trust-icon"><i class="fas fa-users"></i></div>
+          <div class="trust-icon" aria-hidden="true"><i class="fas fa-users"></i></div>
           <div>
             <span class="trust-number">500+</span>
             <span class="trust-label">समाधानी ग्राहक</span>
           </div>
         </div>
         <div class="trust-item">
-          <div class="trust-icon"><i class="fas fa-star"></i></div>
+          <div class="trust-icon" aria-hidden="true"><i class="fas fa-star"></i></div>
           <div>
             <span class="trust-number">98%</span>
             <span class="trust-label">ग्राहक समाधान</span>
@@ -121,11 +135,11 @@
       </div>
       
       <div class="hero-buttons">
-        <a href="#contact" class="btn-primary">
-          <i class="fas fa-phone-alt"></i> संपर्क करा
+        <a href="#contact" class="btn-primary" aria-label="संपर्क करा">
+          <i class="fas fa-phone-alt" aria-hidden="true"></i> संपर्क करा
         </a>
-        <a routerLink="/whatsapp-services" class="btn-whatsapp">
-          <i class="fab fa-whatsapp"></i> WhatsApp
+        <a routerLink="/whatsapp-services" class="btn-whatsapp" aria-label="WhatsApp सेवा">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
         </a>
       </div>
     </div>
@@ -133,25 +147,25 @@
 </section>
 
 <!-- ===== STATS SECTION ===== -->
-<section class="stats-section">
+<section class="stats-section" aria-label="आकडेवारी">
   <div class="stats-grid">
     <div class="stat-item">
-      <div class="stat-icon"><i class="fas fa-users"></i></div>
+      <div class="stat-icon" aria-hidden="true"><i class="fas fa-users"></i></div>
       <div class="stat-number">500+</div>
       <div class="stat-label">समाधानी ग्राहक</div>
     </div>
     <div class="stat-item">
-      <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+      <div class="stat-icon" aria-hidden="true"><i class="fas fa-calendar-alt"></i></div>
       <div class="stat-number">10+</div>
       <div class="stat-label">वर्षे अनुभव</div>
     </div>
     <div class="stat-item">
-      <div class="stat-icon"><i class="fas fa-smile"></i></div>
+      <div class="stat-icon" aria-hidden="true"><i class="fas fa-smile"></i></div>
       <div class="stat-number">98%</div>
       <div class="stat-label">ग्राहक समाधान</div>
     </div>
     <div class="stat-item">
-      <div class="stat-icon"><i class="fas fa-clock"></i></div>
+      <div class="stat-icon" aria-hidden="true"><i class="fas fa-clock"></i></div>
       <div class="stat-number">24/7</div>
       <div class="stat-label">सेवा उपलब्ध</div>
     </div>
@@ -159,42 +173,42 @@
 </section>
 
 <!-- ===== SERVICES SECTION ===== -->
-<section class="services-section" id="services">
+<section class="services-section" id="services" aria-label="आमच्या सेवा">
   <div class="section-header">
-    <span class="section-subtitle"><i class="fas fa-tools"></i> आमच्या सेवा</span>
+    <span class="section-subtitle"><i class="fas fa-tools" aria-hidden="true"></i> आमच्या सेवा</span>
     <h2 class="section-title">आम्ही <span class="highlight">काय</span> देतो</h2>
     <div class="title-line"></div>
     <p class="section-desc">दर्जेदार सेवा, वाजवी दर आणि ग्राहकांचे संपूर्ण समाधान</p>
   </div>
   
   <div class="services-grid">
-    <div class="service-card">
-      <div class="service-icon"><i class="fas fa-water"></i></div>
+    <div class="service-card" aria-label="सबमर्सिबल पंप सेवा">
+      <div class="service-icon" aria-hidden="true"><i class="fas fa-water"></i></div>
       <h3>सबमर्सिबल पंप</h3>
       <p>विक्री, सर्व्हिस व दुरुस्ती</p>
     </div>
-    <div class="service-card">
-      <div class="service-icon"><i class="fas fa-drill"></i></div>
+    <div class="service-card" aria-label="बोअरवेल पंप सेवा">
+      <div class="service-icon" aria-hidden="true"><i class="fas fa-drill"></i></div>
       <h3>बोअरवेल पंप</h3>
       <p>बसविणे, सर्व्हिसिंग व दुरुस्ती</p>
     </div>
-    <div class="service-card">
-      <div class="service-icon"><i class="fas fa-wrench"></i></div>
+    <div class="service-card" aria-label="मोटार रिवाइंडिंग सेवा">
+      <div class="service-icon" aria-hidden="true"><i class="fas fa-wrench"></i></div>
       <h3>मोटार रिवाइंडिंग</h3>
       <p>तज्ञ रिवाइंडिंग सेवा</p>
     </div>
-    <div class="service-card">
-      <div class="service-icon"><i class="fas fa-bolt"></i></div>
+    <div class="service-card" aria-label="इलेक्ट्रिकल सेवा">
+      <div class="service-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
       <h3>इलेक्ट्रिकल सेवा</h3>
       <p>ट्रबलशूटिंग व दुरुस्ती</p>
     </div>
-    <div class="service-card">
-      <div class="service-icon"><i class="fas fa-cogs"></i></div>
+    <div class="service-card" aria-label="स्टार्टर पॅनेल सेवा">
+      <div class="service-icon" aria-hidden="true"><i class="fas fa-cogs"></i></div>
       <h3>स्टार्टर पॅनेल</h3>
       <p>दुरुस्ती व बदली</p>
     </div>
-    <div class="service-card">
-      <div class="service-icon"><i class="fas fa-sync"></i></div>
+    <div class="service-card" aria-label="स्पेअर पार्ट्स सेवा">
+      <div class="service-icon" aria-hidden="true"><i class="fas fa-sync"></i></div>
       <h3>स्पेअर पार्ट्स</h3>
       <p>मूळ स्पेअर पार्ट्स उपलब्ध</p>
     </div>
@@ -202,27 +216,27 @@
 </section>
 
 <!-- ===== ABOUT SECTION ===== -->
-<section class="about-section" id="about">
+<section class="about-section" id="about" aria-label="आमच्याबद्दल">
   <div class="section-header">
-    <span class="section-subtitle"><i class="fas fa-info-circle"></i> आमच्याबद्दल</span>
+    <span class="section-subtitle"><i class="fas fa-info-circle" aria-hidden="true"></i> आमच्याबद्दल</span>
     <h2 class="section-title">विश्वासार्ह <span class="highlight">सेवा</span></h2>
     <div class="title-line"></div>
     <p class="section-desc">आम्ही घरगुती, शेती, व्यावसायिक आणि औद्योगिक वापरासाठी सर्व प्रकारच्या पंपांच्या सेवा पुरवतो.</p>
   </div>
   
   <div class="about-grid">
-    <div class="about-card">
-      <div class="about-icon"><i class="fas fa-water"></i></div>
+    <div class="about-card" aria-label="सबमर्सिबल पंप सेवा">
+      <div class="about-icon" aria-hidden="true"><i class="fas fa-water"></i></div>
       <h3>सबमर्सिबल पंप</h3>
       <p>सर्व प्रकारच्या सबमर्सिबल पंपांची विक्री, सर्व्हिस व दुरुस्ती</p>
     </div>
-    <div class="about-card">
-      <div class="about-icon"><i class="fas fa-drill"></i></div>
+    <div class="about-card" aria-label="बोअरवेल पंप सेवा">
+      <div class="about-icon" aria-hidden="true"><i class="fas fa-drill"></i></div>
       <h3>बोअरवेल पंप</h3>
       <p>बोअरवेल पंप बसविणे, सर्व्हिसिंग व दुरुस्ती</p>
     </div>
-    <div class="about-card">
-      <div class="about-icon"><i class="fas fa-tools"></i></div>
+    <div class="about-card" aria-label="मोटार रिवाइंडिंग सेवा">
+      <div class="about-icon" aria-hidden="true"><i class="fas fa-tools"></i></div>
       <h3>मोटार रिवाइंडिंग</h3>
       <p>तज्ञ मोटार रिवाइंडिंग व इलेक्ट्रिकल ट्रबलशूटिंग</p>
     </div>
@@ -230,79 +244,79 @@
 </section>
 
 <!-- ===== WHY SECTION ===== -->
-<section class="why-section">
+<section class="why-section" aria-label="आमची वैशिष्ट्ये">
   <div class="section-header">
-    <span class="section-subtitle"><i class="fas fa-star"></i> आमची वैशिष्ट्ये</span>
+    <span class="section-subtitle"><i class="fas fa-star" aria-hidden="true"></i> आमची वैशिष्ट्ये</span>
     <h2 class="section-title">आम्ही <span class="highlight">वेगळे</span> का?</h2>
     <div class="title-line"></div>
   </div>
   
   <div class="why-grid">
-    <div class="why-item">
-      <div class="why-icon"><i class="fas fa-user-tie"></i></div>
+    <div class="why-item" aria-label="अनुभवी तंत्रज्ञ">
+      <div class="why-icon" aria-hidden="true"><i class="fas fa-user-tie"></i></div>
       <h4>अनुभवी तंत्रज्ञ</h4>
     </div>
-    <div class="why-item">
-      <div class="why-icon"><i class="fas fa-check-circle"></i></div>
+    <div class="why-item" aria-label="दर्जेदार स्पेअर पार्ट्स">
+      <div class="why-icon" aria-hidden="true"><i class="fas fa-check-circle"></i></div>
       <h4>दर्जेदार स्पेअर पार्ट्स</h4>
     </div>
-    <div class="why-item">
-      <div class="why-icon"><i class="fas fa-rocket"></i></div>
+    <div class="why-item" aria-label="जलद व विश्वासार्ह सेवा">
+      <div class="why-icon" aria-hidden="true"><i class="fas fa-rocket"></i></div>
       <h4>जलद व विश्वासार्ह सेवा</h4>
     </div>
-    <div class="why-item">
-      <div class="why-icon"><i class="fas fa-rupee-sign"></i></div>
+    <div class="why-item" aria-label="वाजवी दर">
+      <div class="why-icon" aria-hidden="true"><i class="fas fa-rupee-sign"></i></div>
       <h4>वाजवी दर</h4>
     </div>
-    <div class="why-item">
-      <div class="why-icon"><i class="fas fa-smile"></i></div>
+    <div class="why-item" aria-label="ग्राहकांचे समाधान">
+      <div class="why-icon" aria-hidden="true"><i class="fas fa-smile"></i></div>
       <h4>ग्राहकांचे समाधान</h4>
     </div>
   </div>
 </section>
 
 <!-- ===== TESTIMONIALS SECTION ===== -->
-<section class="testimonials-section" id="testimonials">
+<section class="testimonials-section" id="testimonials" aria-label="ग्राहक प्रतिसाद">
   <div class="section-header">
-    <span class="section-subtitle"><i class="fas fa-comments"></i> ग्राहकांचे मत</span>
+    <span class="section-subtitle"><i class="fas fa-comments" aria-hidden="true"></i> ग्राहकांचे मत</span>
     <h2 class="section-title">ग्राहक <span class="highlight">प्रतिसाद</span></h2>
     <div class="title-line"></div>
   </div>
   
   <div class="testimonials-grid">
-    <div class="testimonial-card">
-      <div class="testimonial-stars">
+    <div class="testimonial-card" aria-label="ग्राहक प्रतिसाद - दत्तात्रय पाटील">
+      <div class="testimonial-stars" aria-hidden="true">
         <i class="fas fa-star"></i><i class="fas fa-star"></i>
         <i class="fas fa-star"></i><i class="fas fa-star"></i>
         <i class="fas fa-star"></i>
       </div>
-      <div class="testimonial-quote">"</div>
+      <div class="testimonial-quote" aria-hidden="true">"</div>
       <p>नदाफ इलेक्ट्रिकल्सची सेवा उत्तम. वाजवी दर व विश्वासार्ह काम.</p>
       <div class="testimonial-author">
         <strong>श्री. दत्तात्रय पाटील</strong>
         <span>शिरोळ</span>
       </div>
     </div>
-    <div class="testimonial-card">
-      <div class="testimonial-stars">
+    <div class="testimonial-card" aria-label="ग्राहक प्रतिसाद - संजय देशमुख">
+      <div class="testimonial-stars" aria-hidden="true">
         <i class="fas fa-star"></i><i class="fas fa-star"></i>
         <i class="fas fa-star"></i><i class="fas fa-star"></i>
         <i class="fas fa-star"></i>
       </div>
-      <div class="testimonial-quote">"</div>
+      <div class="testimonial-quote" aria-hidden="true">"</div>
       <p>बोअरवेल पंप बसवण्यात उत्तम मदत. जलद सेवा व कार्यक्षम काम.</p>
       <div class="testimonial-author">
         <strong>श्री. संजय देशमुख</strong>
         <span>नांदणी</span>
       </div>
     </div>
-    <div class="testimonial-card">
-      <div class="testimonial-stars">
+    <div class="testimonial-card" aria-label="ग्राहक प्रतिसाद - अजय जाधव">
+      <div class="testimonial-stars" aria-hidden="true">
         <i class="fas fa-star"></i><i class="fas fa-star"></i>
         <i class="fas fa-star"></i><i class="fas fa-star"></i>
         <i class="fas fa-star"></i>
       </div>
-      <div class="testimonial-quote">"</div>
+      <div class="testimonial-quote" aria-hidden="true">"</div>
       <p>मोटार रिवाइंडिंग उत्तम केले. पंप आता पूर्वीसारखा चालतो.</p>
       <div class="testimonial-author">
         <strong>श्री. अजय जाधव</strong>
@@ -313,9 +327,9 @@
 </section>
 
 <!-- ===== FEEDBACK SECTION ===== -->
-<section class="feedback-section" id="feedback">
+<section class="feedback-section" id="feedback" aria-label="ग्राहक प्रतिक्रिया">
   <div class="section-header">
-    <span class="section-subtitle"><i class="fas fa-comment-dots"></i> ग्राहक प्रतिक्रिया</span>
+    <span class="section-subtitle"><i class="fas fa-comment-dots" aria-hidden="true"></i> ग्राहक प्रतिक्रिया</span>
     <h2 class="section-title">आपले <span class="highlight">मत</span> नोंदवा</h2>
     <div class="title-line"></div>
     <p class="section-desc">आपल्या अनुभवाबद्दल आम्हाला सांगा. आपली प्रतिक्रिया आमच्यासाठी महत्त्वाची आहे.</p>
@@ -324,119 +338,119 @@
   <div class="feedback-grid">
     <div class="feedback-form-wrapper">
       <div class="feedback-header">
-        <i class="fas fa-star"></i>
-        <i class="fas fa-star"></i>
-        <i class="fas fa-star"></i>
-        <i class="fas fa-star"></i>
-        <i class="fas fa-star"></i>
+        <i class="fas fa-star" aria-hidden="true"></i>
+        <i class="fas fa-star" aria-hidden="true"></i>
+        <i class="fas fa-star" aria-hidden="true"></i>
+        <i class="fas fa-star" aria-hidden="true"></i>
+        <i class="fas fa-star" aria-hidden="true"></i>
         <span class="feedback-title">तुमचा अनुभव शेअर करा</span>
       </div>
       
       <form class="feedback-form" id="feedbackForm" (ngSubmit)="submitFeedback($event)">
         <div class="form-row">
           <div class="form-group">
-            <i class="fas fa-user"></i>
-            <input type="text" id="feedbackName" placeholder="तुमचे नाव" required />
+            <i class="fas fa-user" aria-hidden="true"></i>
+            <input type="text" id="feedbackName" placeholder="तुमचे नाव" required aria-label="तुमचे नाव" />
           </div>
           <div class="form-group">
-            <i class="fas fa-phone-alt"></i>
-            <input type="tel" id="feedbackPhone" placeholder="मोबाईल नंबर" required />
+            <i class="fas fa-phone-alt" aria-hidden="true"></i>
+            <input type="tel" id="feedbackPhone" placeholder="मोबाईल नंबर" required aria-label="मोबाईल नंबर" />
           </div>
         </div>
         
         <div class="form-group">
-          <i class="fas fa-envelope"></i>
-          <input type="email" id="feedbackEmail" placeholder="ईमेल (वैकल्पिक)" />
+          <i class="fas fa-envelope" aria-hidden="true"></i>
+          <input type="email" id="feedbackEmail" placeholder="ईमेल (वैकल्पिक)" aria-label="ईमेल" />
         </div>
         
         <div class="form-group">
-          <i class="fas fa-map-marker-alt"></i>
-          <input type="text" id="feedbackLocation" placeholder="तुमचे शहर / गाव" />
+          <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+          <input type="text" id="feedbackLocation" placeholder="तुमचे शहर / गाव" aria-label="तुमचे शहर / गाव" />
         </div>
         
         <div class="rating-group">
           <label>आमच्या सेवेला किती स्टार द्याल?</label>
-          <div class="star-rating">
-            <input type="radio" name="rating" id="star5" value="5" />
-            <label for="star5" title="5 Stars"><i class="fas fa-star"></i></label>
+          <div class="star-rating" role="radiogroup" aria-label="रेटिंग">
+            <input type="radio" name="rating" id="star5" value="5" aria-label="5 स्टार" />
+            <label for="star5" title="5 Stars"><i class="fas fa-star" aria-hidden="true"></i></label>
             
-            <input type="radio" name="rating" id="star4" value="4" />
-            <label for="star4" title="4 Stars"><i class="fas fa-star"></i></label>
+            <input type="radio" name="rating" id="star4" value="4" aria-label="4 स्टार" />
+            <label for="star4" title="4 Stars"><i class="fas fa-star" aria-hidden="true"></i></label>
             
-            <input type="radio" name="rating" id="star3" value="3" />
-            <label for="star3" title="3 Stars"><i class="fas fa-star"></i></label>
+            <input type="radio" name="rating" id="star3" value="3" aria-label="3 स्टार" />
+            <label for="star3" title="3 Stars"><i class="fas fa-star" aria-hidden="true"></i></label>
             
-            <input type="radio" name="rating" id="star2" value="2" />
-            <label for="star2" title="2 Stars"><i class="fas fa-star"></i></label>
+            <input type="radio" name="rating" id="star2" value="2" aria-label="2 स्टार" />
+            <label for="star2" title="2 Stars"><i class="fas fa-star" aria-hidden="true"></i></label>
             
-            <input type="radio" name="rating" id="star1" value="1" />
-            <label for="star1" title="1 Star"><i class="fas fa-star"></i></label>
+            <input type="radio" name="rating" id="star1" value="1" aria-label="1 स्टार" />
+            <label for="star1" title="1 Star"><i class="fas fa-star" aria-hidden="true"></i></label>
           </div>
         </div>
         
         <div class="form-group">
-          <i class="fas fa-comment"></i>
-          <textarea id="feedbackMessage" rows="4" placeholder="तुमचा अनुभव कसा होता? कृपया तपशीलवार सांगा..." required></textarea>
+          <i class="fas fa-comment" aria-hidden="true"></i>
+          <textarea id="feedbackMessage" rows="4" placeholder="तुमचा अनुभव कसा होता? कृपया तपशीलवार सांगा..." required aria-label="तुमचा अनुभव"></textarea>
         </div>
         
         <div class="form-group">
           <label class="checkbox-label">
-            <input type="checkbox" id="feedbackConsent" />
+            <input type="checkbox" id="feedbackConsent" aria-label="प्रतिक्रिया शेअर करण्यास सहमत" />
             <span>मी माझी प्रतिक्रिया सार्वजनिकरित्या शेअर करण्यास सहमत आहे</span>
           </label>
         </div>
         
-        <button type="submit" class="btn-primary feedback-submit">
+        <button type="submit" class="btn-primary feedback-submit" aria-label="प्रतिक्रिया पाठवा">
           <span class="btn-shine"></span>
-          <i class="fas fa-paper-plane"></i> प्रतिक्रिया पाठवा
+          <i class="fas fa-paper-plane" aria-hidden="true"></i> प्रतिक्रिया पाठवा
         </button>
       </form>
     </div>
 
     <div class="recent-feedback">
-      <h3><i class="fas fa-history"></i> ग्राहकांची मते</h3>
+      <h3><i class="fas fa-history" aria-hidden="true"></i> ग्राहकांची मते</h3>
       
       <div *ngFor="let feedback of feedbacks" class="feedback-card">
         <div class="feedback-card-header">
           <div class="feedback-user">
-            <div class="user-avatar"><i class="fas fa-user-circle"></i></div>
+            <div class="user-avatar" aria-hidden="true"><i class="fas fa-user-circle"></i></div>
             <div>
               <h4>{{ feedback.name }}</h4>
               <span>{{ feedback.location || 'ग्राहक' }}</span>
             </div>
           </div>
           <div class="feedback-stars">
-            <i *ngFor="let star of getStars(feedback.rating)" class="fas fa-star"></i>
-            <i *ngFor="let star of getEmptyStars(feedback.rating)" class="far fa-star"></i>
+            <i *ngFor="let star of getStars(feedback.rating)" class="fas fa-star" aria-hidden="true"></i>
+            <i *ngFor="let star of getEmptyStars(feedback.rating)" class="far fa-star" aria-hidden="true"></i>
           </div>
         </div>
         <p class="feedback-text">"{{ feedback.message }}"</p>
         <div class="feedback-date">
-          <i class="far fa-clock"></i> {{ feedback.date }}
+          <i class="far fa-clock" aria-hidden="true"></i> {{ feedback.date }}
         </div>
       </div>
 
-      <a routerLink="/feedback-email" class="view-all-feedback">
-        <i class="fas fa-envelope"></i> ईमेलद्वारे प्रतिक्रिया पाठवा
+      <a routerLink="/feedback-email" class="view-all-feedback" aria-label="ईमेलद्वारे प्रतिक्रिया पाठवा">
+        <i class="fas fa-envelope" aria-hidden="true"></i> ईमेलद्वारे प्रतिक्रिया पाठवा
       </a>
     </div>
   </div>
 </section>
 
 <!-- ===== SLOGANS SECTION ===== -->
-<section class="slogans-section">
+<section class="slogans-section" aria-label="आमची ओळख">
   <div class="slogans-grid">
-    <span><i class="fas fa-shield-alt"></i> विश्वासार्ह सेवा</span>
-    <span><i class="fas fa-gem"></i> उत्कृष्ट गुणवत्ता</span>
-    <span><i class="fas fa-smile"></i> ग्राहकांचे समाधान</span>
-    <span><i class="fas fa-handshake"></i> आमची ओळख</span>
+    <span><i class="fas fa-shield-alt" aria-hidden="true"></i> विश्वासार्ह सेवा</span>
+    <span><i class="fas fa-gem" aria-hidden="true"></i> उत्कृष्ट गुणवत्ता</span>
+    <span><i class="fas fa-smile" aria-hidden="true"></i> ग्राहकांचे समाधान</span>
+    <span><i class="fas fa-handshake" aria-hidden="true"></i> आमची ओळख</span>
   </div>
 </section>
 
 <!-- ===== CONTACT SECTION ===== -->
-<section class="contact-section" id="contact">
+<section class="contact-section" id="contact" aria-label="संपर्क">
   <div class="section-header">
-    <span class="section-subtitle"><i class="fas fa-address-card"></i> संपर्क</span>
+    <span class="section-subtitle"><i class="fas fa-address-card" aria-hidden="true"></i> संपर्क</span>
     <h2 class="section-title">आमच्याशी <span class="highlight">संपर्क</span> साधा</h2>
     <div class="title-line"></div>
     <p class="section-desc">आपल्या पंपाच्या समस्येसाठी आजच संपर्क करा</p>
@@ -445,7 +459,7 @@
   <div class="contact-grid">
     <div class="contact-info">
       <div class="contact-item">
-        <div class="contact-icon"><i class="fas fa-user"></i></div>
+        <div class="contact-icon" aria-hidden="true"><i class="fas fa-user"></i></div>
         <div>
           <h4>साकीब चांदसो नदाफ</h4>
           <p>इलेक्ट्रिकल अभियंता</p>
@@ -453,31 +467,31 @@
       </div>
       
       <div class="contact-item">
-        <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+        <div class="contact-icon" aria-hidden="true"><i class="fas fa-phone-alt"></i></div>
         <div>
           <h4>मोबाईल</h4>
-          <a href="tel:7798031251">7798031251</a>
+          <a href="tel:7798031251" aria-label="फोन कॉल करा - ७७९८०३१२५१">7798031251</a>
         </div>
       </div>
       
       <div class="contact-item">
-        <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+        <div class="contact-icon" aria-hidden="true"><i class="fab fa-whatsapp"></i></div>
         <div>
           <h4>WhatsApp</h4>
-          <a routerLink="/whatsapp-services">7798031251</a>
+          <a routerLink="/whatsapp-services" aria-label="WhatsApp सेवा पृष्ठ">7798031251</a>
         </div>
       </div>
       
       <div class="contact-item">
-        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+        <div class="contact-icon" aria-hidden="true"><i class="fas fa-envelope"></i></div>
         <div>
           <h4>ई-मेल</h4>
-          <a href="mailto:nadafgroup.in&#64;gmail.com">nadafgroup.in&#64;gmail.com</a>
+          <a href="mailto:nadafgroup.in&#64;gmail.com" aria-label="ईमेल पाठवा - nadafgroup.in@gmail.com">nadafgroup.in&#64;gmail.com</a>
         </div>
       </div>
       
       <div class="contact-item">
-        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="contact-icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></div>
         <div>
           <h4>पत्ता</h4>
           <p>नांदणी, शिरोळ, कोल्हापूर. 416102</p>
@@ -485,37 +499,45 @@
       </div>
       
       <div class="contact-social">
-        <a routerLink="/whatsapp-services" class="social-circle"><i class="fab fa-whatsapp"></i></a>
-        <a href="#" class="social-circle"><i class="fab fa-instagram"></i></a>
-        <a href="mailto:nadafgroup.in&#64;gmail.com" class="social-circle"><i class="fas fa-envelope"></i></a>
-        <a href="tel:7798031251" class="social-circle"><i class="fas fa-phone-alt"></i></a>
+        <a routerLink="/whatsapp-services" class="social-circle" aria-label="WhatsApp">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        </a>
+        <a href="#" class="social-circle" aria-label="Instagram">
+          <i class="fab fa-instagram" aria-hidden="true"></i>
+        </a>
+        <a href="mailto:nadafgroup.in&#64;gmail.com" class="social-circle" aria-label="ईमेल">
+          <i class="fas fa-envelope" aria-hidden="true"></i>
+        </a>
+        <a href="tel:7798031251" class="social-circle" aria-label="फोन">
+          <i class="fas fa-phone-alt" aria-hidden="true"></i>
+        </a>
       </div>
     </div>
     
     <div class="contact-form-wrapper">
-      <h3><i class="fas fa-paper-plane"></i> संदेश पाठवा</h3>
+      <h3><i class="fas fa-paper-plane" aria-hidden="true"></i> संदेश पाठवा</h3>
       
       <div *ngIf="contactSuccess" class="contact-success">
-        <i class="fas fa-check-circle"></i>
+        <i class="fas fa-check-circle" aria-hidden="true"></i>
         <p>✅ धन्यवाद! आपला संदेश यशस्वीरित्या पाठवला गेला. आम्ही लवकरच आपल्याशी संपर्क साधू.</p>
       </div>
       
       <form class="contact-form" #contactForm="ngForm" (ngSubmit)="sendContactEmail()">
         <div class="form-group">
-          <i class="fas fa-user"></i>
-          <input type="text" [(ngModel)]="contactData.name" name="contactName" placeholder="तुमचे नाव" required />
+          <i class="fas fa-user" aria-hidden="true"></i>
+          <input type="text" [(ngModel)]="contactData.name" name="contactName" placeholder="तुमचे नाव" required aria-label="तुमचे नाव" />
         </div>
         <div class="form-group">
-          <i class="fas fa-phone-alt"></i>
-          <input type="tel" [(ngModel)]="contactData.phone" name="contactPhone" placeholder="मोबाईल नंबर" required />
+          <i class="fas fa-phone-alt" aria-hidden="true"></i>
+          <input type="tel" [(ngModel)]="contactData.phone" name="contactPhone" placeholder="मोबाईल नंबर" required aria-label="मोबाईल नंबर" />
         </div>
         <div class="form-group">
-          <i class="fas fa-envelope"></i>
-          <input type="email" [(ngModel)]="contactData.email" name="contactEmail" placeholder="ईमेल" />
+          <i class="fas fa-envelope" aria-hidden="true"></i>
+          <input type="email" [(ngModel)]="contactData.email" name="contactEmail" placeholder="ईमेल" aria-label="ईमेल" />
         </div>
         <div class="form-group">
-          <i class="fas fa-tools"></i>
-          <select [(ngModel)]="contactData.service" name="contactService" required>
+          <i class="fas fa-tools" aria-hidden="true"></i>
+          <select [(ngModel)]="contactData.service" name="contactService" required aria-label="सेवा निवडा">
             <option value="">सेवा निवडा...</option>
             <option value="सबमर्सिबल पंप विक्री">सबमर्सिबल पंप विक्री</option>
             <option value="बोअरवेल पंप बसविणे">बोअरवेल पंप बसविणे</option>
@@ -526,12 +548,12 @@
           </select>
         </div>
         <div class="form-group">
-          <i class="fas fa-comment"></i>
-          <textarea rows="4" [(ngModel)]="contactData.message" name="contactMessage" placeholder="तुमचा संदेश..." required></textarea>
+          <i class="fas fa-comment" aria-hidden="true"></i>
+          <textarea rows="4" [(ngModel)]="contactData.message" name="contactMessage" placeholder="तुमचा संदेश..." required aria-label="तुमचा संदेश"></textarea>
         </div>
-        <button type="submit" class="btn-primary btn-block" [disabled]="isContactSending">
+        <button type="submit" class="btn-primary btn-block" [disabled]="isContactSending" aria-label="संदेश पाठवा">
           <span class="btn-shine"></span>
-          <i class="fas" [ngClass]="isContactSending ? 'fa-spinner fa-spin' : 'fa-paper-plane'"></i>
+          <i class="fas" [ngClass]="isContactSending ? 'fa-spinner fa-spin' : 'fa-paper-plane'" aria-hidden="true"></i>
           {{ isContactSending ? 'पाठवत आहे...' : 'संदेश पाठवा' }}
         </button>
       </form>
@@ -540,38 +562,46 @@
 </section>
 
 <!-- ===== FOOTER ===== -->
-<footer class="footer">
+<footer class="footer" aria-label="पादलेख">
   <div class="footer-content">
     <div class="footer-section">
-      <h3><i class="fas fa-bolt"></i> नदाफ इलेक्ट्रिकल्स</h3>
+      <h3><i class="fas fa-bolt" aria-hidden="true"></i> नदाफ इलेक्ट्रिकल्स</h3>
       <p>विश्वासार्ह सेवा, उत्कृष्ट गुणवत्ता आणि ग्राहकांचे समाधान.</p>
       <div class="social-links">
-        <a routerLink="/whatsapp-services"><i class="fab fa-whatsapp"></i></a>
-        <a href="#"><i class="fab fa-instagram"></i></a>
-        <a href="mailto:nadafgroup.in&#64;gmail.com"><i class="fas fa-envelope"></i></a>
-        <a href="tel:7798031251"><i class="fas fa-phone-alt"></i></a>
+        <a routerLink="/whatsapp-services" aria-label="WhatsApp">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        </a>
+        <a href="#" aria-label="Instagram">
+          <i class="fab fa-instagram" aria-hidden="true"></i>
+        </a>
+        <a href="mailto:nadafgroup.in&#64;gmail.com" aria-label="ईमेल">
+          <i class="fas fa-envelope" aria-hidden="true"></i>
+        </a>
+        <a href="tel:7798031251" aria-label="फोन">
+          <i class="fas fa-phone-alt" aria-hidden="true"></i>
+        </a>
       </div>
     </div>
     
     <div class="footer-section">
       <h4>त्वरित दुवे</h4>
       <ul>
-        <li><a href="#home">मुख्य</a></li>
-        <li><a href="#services">सेवा</a></li>
-        <li><a href="#about">आमच्याबद्दल</a></li>
-        <li><a href="#testimonials">प्रतिसाद</a></li>
-        <li><a href="#feedback">प्रतिक्रिया</a></li>
-        <li><a routerLink="/whatsapp-services">WhatsApp</a></li>
-        <li><a href="#contact">संपर्क</a></li>
+        <li><a href="#home" aria-label="मुख्य पान">मुख्य</a></li>
+        <li><a href="#services" aria-label="सेवा">सेवा</a></li>
+        <li><a href="#about" aria-label="आमच्याबद्दल">आमच्याबद्दल</a></li>
+        <li><a href="#testimonials" aria-label="प्रतिसाद">प्रतिसाद</a></li>
+        <li><a href="#feedback" aria-label="प्रतिक्रिया">प्रतिक्रिया</a></li>
+        <li><a routerLink="/whatsapp-services" aria-label="WhatsApp">WhatsApp</a></li>
+        <li><a href="#contact" aria-label="संपर्क">संपर्क</a></li>
       </ul>
     </div>
     
     <div class="footer-section">
       <h4>संपर्क</h4>
-      <p><i class="fas fa-user"></i> साकीब चांदसो नदाफ</p>
-      <p><i class="fas fa-phone-alt"></i> 7798031251</p>
-      <p><i class="fas fa-envelope"></i> nadafgroup.in&#64;gmail.com</p>
-      <p><i class="fas fa-map-marker-alt"></i> नांदणी, शिरोळ, कोल्हापूर</p>
+      <p><i class="fas fa-user" aria-hidden="true"></i> साकीब चांदसो नदाफ</p>
+      <p><i class="fas fa-phone-alt" aria-hidden="true"></i> 7798031251</p>
+      <p><i class="fas fa-envelope" aria-hidden="true"></i> nadafgroup.in&#64;gmail.com</p>
+      <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> नांदणी, शिरोळ, कोल्हापूर</p>
     </div>
   </div>
   
