@@ -2,6 +2,7 @@
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
+import emailjs from '@emailjs/browser';
 
 @Component({
   selector: 'app-home',
@@ -64,34 +65,28 @@ export class HomeComponent {
   ];
 
   // ========================================
+  // EMAILJS CREDENTIALS
+  // ========================================
+  private readonly EMAILJS_PUBLIC_KEY = '8ArkQ8zQwZvvvu5a1';
+  private readonly EMAILJS_SERVICE_ID = 'service_7ekl9sw';
+  private readonly CONTACT_TEMPLATE_ID = 'template_7ivshlm';
+
+  // ========================================
   // CONSTRUCTOR
   // ========================================
   constructor() {
+    emailjs.init(this.EMAILJS_PUBLIC_KEY);
+    console.log('✅ EmailJS initialized for contact form!');
     console.log('✅ Nadaf Electricals Website Loaded!');
-    console.log('📞 Contact: 7798031251');
   }
 
   // ========================================
-  // WHATSAPP METHODS
-  // ========================================
-  openWhatsApp(): void {
-    const message = 'नमस्कार,%20मला%20नदाफ%20इलेक्ट्रिकल्सच्या%20सेवांबद्दल%20अधिक%20माहिती%20हवी%20होती.';
-    const url = `https://wa.me/${this.WHATSAPP_NUMBER}?text=${message}`;
-    window.open(url, '_blank');
-  }
-
-  sendWhatsAppMessage(service: string): void {
-    const message = `नमस्कार,%20मला%20${service}%20सेवेबद्दल%20अधिक%20माहिती%20हवी%20होती.`;
-    const url = `https://wa.me/${this.WHATSAPP_NUMBER}?text=${message}`;
-    window.open(url, '_blank');
-  }
-
-  // ========================================
-  // CONTACT FORM
+  // SEND CONTACT EMAIL
   // ========================================
   async sendContactEmail(): Promise<void> {
     if (this.isContactSending) return;
 
+    // Validation
     if (!this.contactData.name || !this.contactData.phone || !this.contactData.message) {
       alert('⚠️ कृपया सर्व आवश्यक फील्ड भरा.');
       return;
@@ -106,11 +101,37 @@ export class HomeComponent {
     this.contactSuccess = false;
 
     try {
-      // Open WhatsApp with the message
-      const message = `नमस्कार,%20मी%20${this.contactData.name}%20(${this.contactData.phone})%20यांनी%20संपर्क%20साधला%20आहे.%0A%0A📝%20सेवा:%20${this.contactData.service}%0A📝%20संदेश:%20${this.contactData.message}`;
-      const url = `https://wa.me/${this.WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank');
+      const currentDate = new Date().toLocaleString('mr-IN', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
 
+      const adminParams = {
+        user_name: this.contactData.name,
+        user_phone: this.contactData.phone,
+        user_email: this.contactData.email || 'Not provided',
+        user_location: 'Contact Form',
+        user_rating: 'N/A',
+        user_service: this.contactData.service,
+        user_message: this.contactData.message,
+        user_consent: 'होय ✅',
+        submission_date: currentDate,
+        to_email: 'nadafgroup.in@gmail.com'
+      };
+
+      console.log('📧 Sending contact email to admin...', adminParams);
+
+      const response = await emailjs.send(
+        this.EMAILJS_SERVICE_ID,
+        this.CONTACT_TEMPLATE_ID,
+        adminParams,
+        this.EMAILJS_PUBLIC_KEY
+      );
+
+      console.log('✅ Contact email sent successfully!', response);
       this.contactSuccess = true;
 
       setTimeout(() => {
@@ -118,7 +139,7 @@ export class HomeComponent {
       }, 3000);
 
     } catch (error: any) {
-      console.error('❌ Contact error:', error);
+      console.error('❌ Contact email error:', error);
       alert('⚠️ संदेश पाठवताना त्रुटी आली. कृपया पुन्हा प्रयत्न करा.');
     } finally {
       this.isContactSending = false;
@@ -134,6 +155,21 @@ export class HomeComponent {
       message: ''
     };
     this.contactSuccess = false;
+  }
+
+  // ========================================
+  // WHATSAPP METHODS
+  // ========================================
+  openWhatsApp(): void {
+    const message = 'नमस्कार,%20मला%20नदाफ%20इलेक्ट्रिकल्सच्या%20सेवांबद्दल%20अधिक%20माहिती%20हवी%20होती.';
+    const url = `https://wa.me/${this.WHATSAPP_NUMBER}?text=${message}`;
+    window.open(url, '_blank');
+  }
+
+  sendWhatsAppMessage(service: string): void {
+    const message = `नमस्कार,%20मला%20${service}%20सेवेबद्दल%20अधिक%20माहिती%20हवी%20होती.`;
+    const url = `https://wa.me/${this.WHATSAPP_NUMBER}?text=${message}`;
+    window.open(url, '_blank');
   }
 
   // ========================================

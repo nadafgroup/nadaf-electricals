@@ -1,13 +1,9 @@
 <!-- ========================================
      NADAFF ELECTRICALS - HOME PAGE
-     COMPLETE BUSINESS WEBSITE
      ======================================== -->
 
 <!-- ===== WHATSAPP FLOAT BUTTON ===== -->
-<a href="https://wa.me/917798031251?text=नमस्कार,%20%F0%9F%91%8B%0A%0A%F0%9F%92%AC%20*मला%20नदाफ%20इलेक्ट्रिकल्सच्या%20सेवांबद्दल%20अधिक%20माहिती%20हवी%20होती.*%0A%0A%F0%9F%94%A7%20माझी%20सेवा%20आवश्यकता:%0A-%20%F0%9F%94%A7%20सबमर्सिबल%20पंप%0A-%20%F0%9F%94%A7%20बोअरवेल%20पंप%0A-%20%F0%9F%94%A7%20मोटार%20रिवाइंडिंग%0A-%20%F0%9F%94%A7%20इतर%20विद्युत%20सेवा%0A%0A%F0%9F%99%8F%20कृपया%20मला%20लवकर%20संपर्क%20करा." 
-   target="_blank" 
-   class="whatsapp-float" 
-   aria-label="Chat on WhatsApp">
+<a routerLink="/whatsapp-services" class="whatsapp-float" aria-label="WhatsApp Services">
   <i class="fab fa-whatsapp"></i>
   <span class="whatsapp-tooltip">WhatsApp</span>
 </a>
@@ -46,9 +42,7 @@
         <i class="fas fa-phone"></i> संपर्क
       </a></li>
       <li class="nav-whatsapp-mobile">
-        <a href="https://wa.me/917798031251?text=नमस्कार,%20मला%20नदाफ%20इलेक्ट्रिकल्सच्या%20सेवांबद्दल%20माहिती%20हवी%20होती." 
-           target="_blank" 
-           class="nav-cta-whatsapp">
+        <a routerLink="/whatsapp-services" (click)="closeMenu()" class="nav-cta-whatsapp">
           <i class="fab fa-whatsapp"></i> WhatsApp
         </a>
       </li>
@@ -82,7 +76,6 @@
         विश्वासार्ह सेवा • दर्जेदार उत्पादने • ग्राहकांचे समाधान
       </p>
       
-      <!-- Engineer Profile -->
       <div class="engineer-profile">
         <div class="engineer-badge">
           <i class="fas fa-user-cog"></i>
@@ -97,15 +90,12 @@
           <a href="tel:7798031251" class="btn-call">
             <i class="fas fa-phone-alt"></i> कॉल करा
           </a>
-          <a href="https://wa.me/917798031251?text=नमस्कार,%20मला%20नदाफ%20इलेक्ट्रिकल्सच्या%20सेवांबद्दल%20माहिती%20हवी%20होती." 
-             target="_blank" 
-             class="btn-whatsapp-hero">
+          <a routerLink="/whatsapp-services" class="btn-whatsapp-hero">
             <i class="fab fa-whatsapp"></i> WhatsApp
           </a>
         </div>
       </div>
       
-      <!-- Trust Indicators -->
       <div class="trust-indicators">
         <div class="trust-item">
           <div class="trust-icon"><i class="fas fa-shield-alt"></i></div>
@@ -134,9 +124,7 @@
         <a href="#contact" class="btn-primary">
           <i class="fas fa-phone-alt"></i> संपर्क करा
         </a>
-        <a href="https://wa.me/917798031251?text=नमस्कार,%20मला%20नदाफ%20इलेक्ट्रिकल्सच्या%20सेवांबद्दल%20माहिती%20हवी%20होती." 
-           target="_blank" 
-           class="btn-whatsapp">
+        <a routerLink="/whatsapp-services" class="btn-whatsapp">
           <i class="fab fa-whatsapp"></i> WhatsApp
         </a>
       </div>
@@ -405,7 +393,6 @@
       </form>
     </div>
 
-    <!-- Recent Feedback -->
     <div class="recent-feedback">
       <h3><i class="fas fa-history"></i> ग्राहकांची मते</h3>
       
@@ -432,81 +419,6 @@
       <a routerLink="/feedback-email" class="view-all-feedback">
         <i class="fas fa-envelope"></i> ईमेलद्वारे प्रतिक्रिया पाठवा
       </a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== WHATSAPP SECTION ===== -->
-<section class="whatsapp-section" id="whatsapp">
-  <div class="section-header">
-    <span class="section-subtitle"><i class="fab fa-whatsapp"></i> WhatsApp</span>
-    <h2 class="section-title">आम्हाला <span class="highlight">WhatsApp</span> वर संपर्क करा</h2>
-    <div class="title-line"></div>
-    <p class="section-desc">आपल्या मोबाईलवर थेट WhatsApp वर आमच्याशी संपर्क साधा.</p>
-  </div>
-
-  <div class="whatsapp-grid">
-    <div class="whatsapp-card">
-      <div class="whatsapp-icon-large">
-        <i class="fab fa-whatsapp"></i>
-      </div>
-      <h3>WhatsApp वर संपर्क करा</h3>
-      <p>आपला संदेश थेट आमच्या WhatsApp वर पाठवा. आम्ही लवकरच प्रतिसाद देऊ.</p>
-      
-      <div class="whatsapp-number-box">
-        <i class="fas fa-phone-alt"></i>
-        <span>7798031251</span>
-      </div>
-      
-      <!-- Quick Messages -->
-      <div class="quick-messages">
-        <p><strong>त्वरित संदेश:</strong></p>
-        <div class="quick-btn-group">
-          <button class="quick-btn" (click)="sendWhatsAppMessage('पंप दुरुस्ती')">
-            🔧 पंप दुरुस्ती
-          </button>
-          <button class="quick-btn" (click)="sendWhatsAppMessage('नवीन पंप विक्री')">
-            🛒 नवीन पंप
-          </button>
-          <button class="quick-btn" (click)="sendWhatsAppMessage('सर्व्हिसिंग')">
-            🔧 सर्व्हिसिंग
-          </button>
-          <button class="quick-btn" (click)="sendWhatsAppMessage('इतर सेवा')">
-            📞 इतर
-          </button>
-        </div>
-      </div>
-      
-      <a href="https://wa.me/917798031251?text=नमस्कार,%20%F0%9F%91%8B%0A%0A%F0%9F%92%AC%20*मला%20नदाफ%20इलेक्ट्रिकल्सच्या%20सेवांबद्दल%20अधिक%20माहिती%20हवी%20होती.*%0A%0A%F0%9F%94%A7%20माझी%20सेवा%20आवश्यकता:%0A-%20%F0%9F%94%A7%20सबमर्सिबल%20पंप%0A-%20%F0%9F%94%A7%20बोअरवेल%20पंप%0A-%20%F0%9F%94%A7%20मोटार%20रिवाइंडिंग%0A-%20%F0%9F%94%A7%20इतर%20विद्युत%20सेवा%0A%0A%F0%9F%99%8F%20कृपया%20मला%20लवकर%20संपर्क%20करा." 
-         target="_blank" 
-         class="whatsapp-btn-main">
-        <i class="fab fa-whatsapp"></i> WhatsApp वर संपर्क करा
-      </a>
-    </div>
-
-    <!-- Contact Form -->
-    <div class="contact-card">
-      <h3><i class="fas fa-envelope"></i> त्वरित संपर्क</h3>
-      <p>आपला संदेश टाका, आम्ही लवकरच आपल्याशी संपर्क साधू.</p>
-      
-      <form class="simple-form" (ngSubmit)="sendContactEmail()">
-        <div class="form-group">
-          <input type="text" [(ngModel)]="contactData.name" name="name" placeholder="तुमचे नाव" required />
-        </div>
-        <div class="form-group">
-          <input type="tel" [(ngModel)]="contactData.phone" name="phone" placeholder="मोबाईल नंबर" required />
-        </div>
-        <div class="form-group">
-          <textarea rows="3" [(ngModel)]="contactData.message" name="message" placeholder="तुमचा संदेश..." required></textarea>
-        </div>
-        <button type="submit" class="btn-submit">
-          <i class="fas fa-paper-plane"></i> संदेश पाठवा
-        </button>
-      </form>
-      
-      <div *ngIf="contactSuccess" class="success-msg">
-        ✅ धन्यवाद! आम्ही लवकरच संपर्क साधू.
-      </div>
     </div>
   </div>
 </section>
@@ -552,7 +464,7 @@
         <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
         <div>
           <h4>WhatsApp</h4>
-          <a href="https://wa.me/917798031251" target="_blank">7798031251</a>
+          <a routerLink="/whatsapp-services">7798031251</a>
         </div>
       </div>
       
@@ -573,7 +485,7 @@
       </div>
       
       <div class="contact-social">
-        <a href="https://wa.me/917798031251" target="_blank" class="social-circle"><i class="fab fa-whatsapp"></i></a>
+        <a routerLink="/whatsapp-services" class="social-circle"><i class="fab fa-whatsapp"></i></a>
         <a href="#" class="social-circle"><i class="fab fa-instagram"></i></a>
         <a href="mailto:nadafgroup.in&#64;gmail.com" class="social-circle"><i class="fas fa-envelope"></i></a>
         <a href="tel:7798031251" class="social-circle"><i class="fas fa-phone-alt"></i></a>
@@ -634,7 +546,7 @@
       <h3><i class="fas fa-bolt"></i> नदाफ इलेक्ट्रिकल्स</h3>
       <p>विश्वासार्ह सेवा, उत्कृष्ट गुणवत्ता आणि ग्राहकांचे समाधान.</p>
       <div class="social-links">
-        <a href="https://wa.me/917798031251" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a routerLink="/whatsapp-services"><i class="fab fa-whatsapp"></i></a>
         <a href="#"><i class="fab fa-instagram"></i></a>
         <a href="mailto:nadafgroup.in&#64;gmail.com"><i class="fas fa-envelope"></i></a>
         <a href="tel:7798031251"><i class="fas fa-phone-alt"></i></a>
@@ -649,6 +561,7 @@
         <li><a href="#about">आमच्याबद्दल</a></li>
         <li><a href="#testimonials">प्रतिसाद</a></li>
         <li><a href="#feedback">प्रतिक्रिया</a></li>
+        <li><a routerLink="/whatsapp-services">WhatsApp</a></li>
         <li><a href="#contact">संपर्क</a></li>
       </ul>
     </div>

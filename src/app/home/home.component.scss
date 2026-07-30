@@ -1876,3 +1876,37 @@ $shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
     padding: 0.5rem;
   }
 }
+/* ===== CONTACT SUCCESS MESSAGE ===== */
+.contact-success {
+  background: #d1fae5;
+  color: #065f46;
+  padding: 15px 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border-left: 4px solid #34d399;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.contact-success i {
+  font-size: 1.5rem;
+  color: #34d399;
+}
+
+.contact-success p {
+  margin: 0;
+  font-weight: 500;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
