@@ -1850,3 +1850,29 @@ $shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
   .whatsapp-float { width: 45px; height: 45px; font-size: 1.5rem; bottom: 15px; right: 15px; }
   .scroll-top { bottom: 70px; right: 15px; width: 36px; height: 36px; font-size: 0.9rem; }
 }
+/* ===== WHATSAPP NAV LINK ===== */
+.nav-whatsapp-link {
+  color: #25d366 !important;
+  font-weight: 600;
+}
+
+.nav-whatsapp-link i {
+  color: #25d366;
+  font-size: 1.1rem;
+}
+
+.nav-whatsapp-link:hover {
+  color: #128C7E !important;
+}
+
+.nav-whatsapp-link:hover i {
+  color: #128C7E;
+}
+
+/* ===== NAVIGATION RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .nav-whatsapp-link {
+    justify-content: center;
+    padding: 0.5rem;
+  }
+}
