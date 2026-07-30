@@ -1,10 +1,13 @@
 <!-- ========================================
-     HOME COMPONENT - NADAFF ELECTRICAL
+     NADAFF ELECTRICALS - HOME PAGE
+     COMPLETE BUSINESS WEBSITE
      ======================================== -->
 
 <!-- ===== WHATSAPP FLOAT BUTTON ===== -->
-<a href="https://wa.me/917798031251?text=नमस्कार,%20मला%20पंप%20सेवेबद्दल%20माहिती%20हवी%20होती." target="_blank"
-  class="whatsapp-float" aria-label="Chat on WhatsApp">
+<a href="https://wa.me/917798031251?text=नमस्कार,%20%F0%9F%91%8B%0A%0A%F0%9F%92%AC%20*मला%20नदाफ%20इलेक्ट्रिकल्सच्या%20सेवांबद्दल%20अधिक%20माहिती%20हवी%20होती.*%0A%0A%F0%9F%94%A7%20माझी%20सेवा%20आवश्यकता:%0A-%20%F0%9F%94%A7%20सबमर्सिबल%20पंप%0A-%20%F0%9F%94%A7%20बोअरवेल%20पंप%0A-%20%F0%9F%94%A7%20मोटार%20रिवाइंडिंग%0A-%20%F0%9F%94%A7%20इतर%20विद्युत%20सेवा%0A%0A%F0%9F%99%8F%20कृपया%20मला%20लवकर%20संपर्क%20करा." 
+   target="_blank" 
+   class="whatsapp-float" 
+   aria-label="Chat on WhatsApp">
   <i class="fab fa-whatsapp"></i>
   <span class="whatsapp-tooltip">WhatsApp</span>
 </a>
@@ -21,27 +24,28 @@
       <div class="logo-icon">
         <i class="fas fa-bolt"></i>
       </div>
-      <span>नदाफ <span class="logo-highlight">इलेक्ट्रिकल</span></span>
+      <span class="logo-text">नदाफ <span class="logo-highlight">इलेक्ट्रिकल्स</span></span>
     </div>
-
+    
     <div class="hamburger" [class.active]="isMenuOpen" (click)="toggleMenu()">
       <span></span>
       <span></span>
       <span></span>
     </div>
-
+    
     <ul class="nav-menu" [class.active]="isMenuOpen">
-      <li><a href="#" (click)="closeMenu()">मुख्य</a></li>
+      <li><a href="#home" (click)="closeMenu()">मुख्य</a></li>
       <li><a href="#services" (click)="closeMenu()">सेवा</a></li>
       <li><a href="#about" (click)="closeMenu()">आमच्याबद्दल</a></li>
       <li><a href="#testimonials" (click)="closeMenu()">प्रतिसाद</a></li>
       <li><a href="#feedback" (click)="closeMenu()">प्रतिक्रिया</a></li>
       <li><a href="#contact" class="nav-cta" (click)="closeMenu()">
-          <i class="fas fa-phone"></i> संपर्क
-        </a></li>
+        <i class="fas fa-phone"></i> संपर्क
+      </a></li>
       <li class="nav-whatsapp-mobile">
-        <a href="https://wa.me/917798031251?text=नमस्कार,%20मला%20पंप%20सेवेबद्दल%20माहिती%20हवी%20होती."
-          target="_blank" class="nav-cta-whatsapp">
+        <a href="https://wa.me/917798031251?text=नमस्कार,%20मला%20नदाफ%20इलेक्ट्रिकल्सच्या%20सेवांबद्दल%20माहिती%20हवी%20होती." 
+           target="_blank" 
+           class="nav-cta-whatsapp">
           <i class="fab fa-whatsapp"></i> WhatsApp
         </a>
       </li>
@@ -51,35 +55,38 @@
 
 <!-- ===== HERO SECTION ===== -->
 <section class="hero" id="home">
-  <div class="hero-bg-animation">
-    <div class="gradient-orb orb1"></div>
-    <div class="gradient-orb orb2"></div>
-    <div class="gradient-orb orb3"></div>
-    <div class="gradient-orb orb4"></div>
-  </div>
+  <div class="hero-pattern"></div>
   <div class="hero-overlay"></div>
-
+  
   <div class="hero-content">
     <div class="hero-text">
       <div class="hero-badge">
-        <i class="fas fa-heart"></i> विश्वासार्ह सेवा • १०+ वर्षे अनुभव
+        <span class="badge-icon"><i class="fas fa-award"></i></span>
+        विश्वासार्ह सेवा • १०+ वर्षे अनुभव
       </div>
-
+      
       <h1>
-        <span class="rainbow-text">नदाफ इलेक्ट्रिकल</span><br>
-        <span class="highlight-glow">सबमर्सिबल पंप</span> तज्ञ
+        <span class="company-name">नदाफ <span class="highlight-text">इलेक्ट्रिकल्स</span></span>
       </h1>
-
-      <!-- Engineer Details -->
-      <div class="engineer-details-card">
-        <div class="engineer-header">
+      
+      <div class="hero-divider">
+        <span class="divider-line"></span>
+        <span class="divider-icon"><i class="fas fa-bolt"></i></span>
+        <span class="divider-line"></span>
+      </div>
+      
+      <p class="company-tagline">
+        विश्वासार्ह सेवा • दर्जेदार उत्पादने • ग्राहकांचे समाधान
+      </p>
+      
+      <!-- Engineer Profile -->
+      <div class="engineer-profile">
+        <div class="engineer-badge">
           <i class="fas fa-user-cog"></i>
-          <span class="engineer-label">इलेक्ट्रिकल अभियंता</span>
+          <span>इलेक्ट्रिकल अभियंता</span>
         </div>
-        <div class="engineer-name">
-          साकीब चांदसो नदाफ
-        </div>
-        <div class="engineer-contact">
+        <div class="engineer-name">साकीब चांदसो नदाफ</div>
+        <div class="engineer-contact-info">
           <span><i class="fas fa-phone-alt"></i> 7798031251</span>
           <span><i class="fas fa-map-marker-alt"></i> नांदणी, शिरोळ, कोल्हापूर</span>
         </div>
@@ -87,56 +94,48 @@
           <a href="tel:7798031251" class="btn-call">
             <i class="fas fa-phone-alt"></i> कॉल करा
           </a>
-          <a href="https://wa.me/917798031251?text=नमस्कार,%20मला%20पंप%20सेवेबद्दल%20माहिती%20हवी%20होती."
-            target="_blank" class="btn-whatsapp-hero">
+          <a href="https://wa.me/917798031251?text=नमस्कार,%20मला%20नदाफ%20इलेक्ट्रिकल्सच्या%20सेवांबद्दल%20माहिती%20हवी%20होती." 
+             target="_blank" 
+             class="btn-whatsapp-hero">
             <i class="fab fa-whatsapp"></i> WhatsApp
           </a>
         </div>
       </div>
-
-      <div class="hero-features">
-        <span><i class="fas fa-check-circle"></i> विक्री • सर्व्हिस • दुरुस्ती</span>
-        <span><i class="fas fa-check-circle"></i> दर्जेदार उत्पादने</span>
-        <span><i class="fas fa-check-circle"></i> ग्राहकांचे समाधान</span>
+      
+      <!-- Trust Indicators -->
+      <div class="trust-indicators">
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fas fa-shield-alt"></i></div>
+          <div>
+            <span class="trust-number">10+</span>
+            <span class="trust-label">वर्षे अनुभव</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fas fa-users"></i></div>
+          <div>
+            <span class="trust-number">500+</span>
+            <span class="trust-label">समाधानी ग्राहक</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fas fa-star"></i></div>
+          <div>
+            <span class="trust-number">98%</span>
+            <span class="trust-label">ग्राहक समाधान</span>
+          </div>
+        </div>
       </div>
-
+      
       <div class="hero-buttons">
         <a href="#contact" class="btn-primary">
-          <span class="btn-shine"></span>
           <i class="fas fa-phone-alt"></i> संपर्क करा
         </a>
-        <a href="https://wa.me/917798031251?text=नमस्कार,%20मला%20पंप%20सेवेबद्दल%20माहिती%20हवी%20होती."
-          target="_blank" class="btn-whatsapp">
+        <a href="https://wa.me/917798031251?text=नमस्कार,%20मला%20नदाफ%20इलेक्ट्रिकल्सच्या%20सेवांबद्दल%20माहिती%20हवी%20होती." 
+           target="_blank" 
+           class="btn-whatsapp">
           <i class="fab fa-whatsapp"></i> WhatsApp
         </a>
-      </div>
-
-      <div class="hero-trust">
-        <span><i class="fas fa-shield-alt"></i> १०+ वर्षे अनुभव</span>
-        <span><i class="fas fa-smile"></i> ५००+ ग्राहक</span>
-        <span><i class="fas fa-star"></i> ९८% समाधान</span>
-      </div>
-    </div>
-
-    <div class="hero-image-wrapper">
-      <div class="hero-image">
-        <div class="image-ring ring1"></div>
-        <div class="image-ring ring2"></div>
-        <div class="image-ring ring3"></div>
-        <i class="fas fa-water"></i>
-
-        <div class="floating-card card1">
-          <i class="fas fa-tools"></i> दुरुस्ती
-        </div>
-        <div class="floating-card card2">
-          <i class="fas fa-shopping-cart"></i> विक्री
-        </div>
-        <div class="floating-card card3">
-          <i class="fas fa-cog"></i> सर्व्हिस
-        </div>
-        <div class="floating-card card4">
-          <i class="fas fa-star"></i> विश्वास
-        </div>
       </div>
     </div>
   </div>
@@ -168,35 +167,6 @@
   </div>
 </section>
 
-<!-- ===== ABOUT SECTION ===== -->
-<section class="about-section" id="about">
-  <div class="section-header">
-    <span class="section-subtitle"><i class="fas fa-info-circle"></i> आमच्याबद्दल</span>
-    <h2 class="section-title">विश्वासार्ह <span class="highlight">पंप सेवा</span></h2>
-    <div class="title-line"></div>
-    <p class="section-desc">आम्ही घरगुती, शेती, व्यावसायिक आणि औद्योगिक वापरासाठी सर्व प्रकारच्या पंपांच्या सेवा पुरवतो.
-    </p>
-  </div>
-
-  <div class="about-grid">
-    <div class="about-card card1">
-      <div class="about-icon"><i class="fas fa-water"></i></div>
-      <h3>सबमर्सिबल पंप</h3>
-      <p>सर्व प्रकारच्या सबमर्सिबल पंपांची विक्री, सर्व्हिस व दुरुस्ती</p>
-    </div>
-    <div class="about-card card2">
-      <div class="about-icon"><i class="fas fa-drill"></i></div>
-      <h3>बोअरवेल पंप</h3>
-      <p>बोअरवेल पंप बसविणे, सर्व्हिसिंग व दुरुस्ती</p>
-    </div>
-    <div class="about-card card3">
-      <div class="about-icon"><i class="fas fa-tools"></i></div>
-      <h3>मोटार रिवाइंडिंग</h3>
-      <p>तज्ञ मोटार रिवाइंडिंग व इलेक्ट्रिकल ट्रबलशूटिंग</p>
-    </div>
-  </div>
-</section>
-
 <!-- ===== SERVICES SECTION ===== -->
 <section class="services-section" id="services">
   <div class="section-header">
@@ -205,37 +175,65 @@
     <div class="title-line"></div>
     <p class="section-desc">दर्जेदार सेवा, वाजवी दर आणि ग्राहकांचे संपूर्ण समाधान</p>
   </div>
-
+  
   <div class="services-grid">
-    <div class="service-card service1">
+    <div class="service-card">
       <div class="service-icon"><i class="fas fa-water"></i></div>
-      <h3>सबमर्सिबल पंप विक्री</h3>
-      <p>सर्व प्रकारच्या पंपांची विक्री</p>
+      <h3>सबमर्सिबल पंप</h3>
+      <p>विक्री, सर्व्हिस व दुरुस्ती</p>
     </div>
-    <div class="service-card service2">
+    <div class="service-card">
       <div class="service-icon"><i class="fas fa-drill"></i></div>
-      <h3>बोअरवेल पंप बसविणे</h3>
-      <p>बोअरवेल पंप बसविणे व सर्व्हिस</p>
+      <h3>बोअरवेल पंप</h3>
+      <p>बसविणे, सर्व्हिसिंग व दुरुस्ती</p>
     </div>
-    <div class="service-card service3">
+    <div class="service-card">
       <div class="service-icon"><i class="fas fa-wrench"></i></div>
-      <h3>सबमर्सिबल पंप दुरुस्ती</h3>
-      <p>तज्ञ दुरुस्ती सेवा</p>
-    </div>
-    <div class="service-card service4">
-      <div class="service-icon"><i class="fas fa-sync"></i></div>
       <h3>मोटार रिवाइंडिंग</h3>
-      <p>मोटार रिवाइंडिंग व दुरुस्ती</p>
+      <p>तज्ञ रिवाइंडिंग सेवा</p>
     </div>
-    <div class="service-card service5">
+    <div class="service-card">
       <div class="service-icon"><i class="fas fa-bolt"></i></div>
-      <h3>इलेक्ट्रिकल ट्रबलशूटिंग</h3>
-      <p>इलेक्ट्रिकल समस्यांचे निवारण</p>
+      <h3>इलेक्ट्रिकल सेवा</h3>
+      <p>ट्रबलशूटिंग व दुरुस्ती</p>
     </div>
-    <div class="service-card service6">
+    <div class="service-card">
       <div class="service-icon"><i class="fas fa-cogs"></i></div>
-      <h3>स्टार्टर पॅनेल दुरुस्ती</h3>
-      <p>स्टार्टर पॅनेल दुरुस्ती</p>
+      <h3>स्टार्टर पॅनेल</h3>
+      <p>दुरुस्ती व बदली</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-sync"></i></div>
+      <h3>स्पेअर पार्ट्स</h3>
+      <p>मूळ स्पेअर पार्ट्स उपलब्ध</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT SECTION ===== -->
+<section class="about-section" id="about">
+  <div class="section-header">
+    <span class="section-subtitle"><i class="fas fa-info-circle"></i> आमच्याबद्दल</span>
+    <h2 class="section-title">विश्वासार्ह <span class="highlight">सेवा</span></h2>
+    <div class="title-line"></div>
+    <p class="section-desc">आम्ही घरगुती, शेती, व्यावसायिक आणि औद्योगिक वापरासाठी सर्व प्रकारच्या पंपांच्या सेवा पुरवतो.</p>
+  </div>
+  
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="about-icon"><i class="fas fa-water"></i></div>
+      <h3>सबमर्सिबल पंप</h3>
+      <p>सर्व प्रकारच्या सबमर्सिबल पंपांची विक्री, सर्व्हिस व दुरुस्ती</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon"><i class="fas fa-drill"></i></div>
+      <h3>बोअरवेल पंप</h3>
+      <p>बोअरवेल पंप बसविणे, सर्व्हिसिंग व दुरुस्ती</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon"><i class="fas fa-tools"></i></div>
+      <h3>मोटार रिवाइंडिंग</h3>
+      <p>तज्ञ मोटार रिवाइंडिंग व इलेक्ट्रिकल ट्रबलशूटिंग</p>
     </div>
   </div>
 </section>
@@ -247,7 +245,7 @@
     <h2 class="section-title">आम्ही <span class="highlight">वेगळे</span> का?</h2>
     <div class="title-line"></div>
   </div>
-
+  
   <div class="why-grid">
     <div class="why-item">
       <div class="why-icon"><i class="fas fa-user-tie"></i></div>
@@ -279,35 +277,35 @@
     <h2 class="section-title">ग्राहक <span class="highlight">प्रतिसाद</span></h2>
     <div class="title-line"></div>
   </div>
-
+  
   <div class="testimonials-grid">
-    <div class="testimonial-card test1">
+    <div class="testimonial-card">
       <div class="testimonial-stars">
         <i class="fas fa-star"></i><i class="fas fa-star"></i>
         <i class="fas fa-star"></i><i class="fas fa-star"></i>
         <i class="fas fa-star"></i>
       </div>
       <div class="testimonial-quote">"</div>
-      <p>नदाफ इलेक्ट्रिकलचा पंप खूप चांगला आहे. सेवा उत्तम व वाजवी दर.</p>
+      <p>नदाफ इलेक्ट्रिकल्सची सेवा उत्तम. वाजवी दर व विश्वासार्ह काम.</p>
       <div class="testimonial-author">
         <strong>श्री. दत्तात्रय पाटील</strong>
         <span>शिरोळ</span>
       </div>
     </div>
-    <div class="testimonial-card test2">
+    <div class="testimonial-card">
       <div class="testimonial-stars">
         <i class="fas fa-star"></i><i class="fas fa-star"></i>
         <i class="fas fa-star"></i><i class="fas fa-star"></i>
         <i class="fas fa-star"></i>
       </div>
       <div class="testimonial-quote">"</div>
-      <p>बोअरवेल पंप बसवण्यात उत्तम मदत. जलद सेवा व विश्वासार्ह काम.</p>
+      <p>बोअरवेल पंप बसवण्यात उत्तम मदत. जलद सेवा व कार्यक्षम काम.</p>
       <div class="testimonial-author">
         <strong>श्री. संजय देशमुख</strong>
         <span>नांदणी</span>
       </div>
     </div>
-    <div class="testimonial-card test3">
+    <div class="testimonial-card">
       <div class="testimonial-stars">
         <i class="fas fa-star"></i><i class="fas fa-star"></i>
         <i class="fas fa-star"></i><i class="fas fa-star"></i>
@@ -323,7 +321,7 @@
   </div>
 </section>
 
-<!-- ===== FEEDBACK / REVIEW SECTION ===== -->
+<!-- ===== FEEDBACK SECTION ===== -->
 <section class="feedback-section" id="feedback">
   <div class="section-header">
     <span class="section-subtitle"><i class="fas fa-comment-dots"></i> ग्राहक प्रतिक्रिया</span>
@@ -333,7 +331,6 @@
   </div>
 
   <div class="feedback-grid">
-    <!-- Feedback Form -->
     <div class="feedback-form-wrapper">
       <div class="feedback-header">
         <i class="fas fa-star"></i>
@@ -405,43 +402,108 @@
       </form>
     </div>
 
-    <!-- Recent Feedback Display -->
+    <!-- Recent Feedback -->
     <div class="recent-feedback">
       <h3><i class="fas fa-history"></i> ग्राहकांची मते</h3>
       
-      <!-- Dynamic Feedback List -->
-      <div id="feedbackList">
-        <div *ngFor="let feedback of feedbacks" class="feedback-card">
-          <div class="feedback-card-header">
-            <div class="feedback-user">
-              <div class="user-avatar"><i class="fas fa-user-circle"></i></div>
-              <div>
-                <h4>{{ feedback.name }}</h4>
-                <span>{{ feedback.location || 'ग्राहक' }}</span>
-              </div>
-            </div>
-            <div class="feedback-stars">
-              <!-- Filled Stars -->
-              <i *ngFor="let star of getStars(feedback.rating)" class="fas fa-star"></i>
-              <!-- Empty Stars -->
-              <i *ngFor="let star of getEmptyStars(feedback.rating)" class="far fa-star"></i>
+      <div *ngFor="let feedback of feedbacks" class="feedback-card">
+        <div class="feedback-card-header">
+          <div class="feedback-user">
+            <div class="user-avatar"><i class="fas fa-user-circle"></i></div>
+            <div>
+              <h4>{{ feedback.name }}</h4>
+              <span>{{ feedback.location || 'ग्राहक' }}</span>
             </div>
           </div>
-          <p class="feedback-text">"{{ feedback.message }}"</p>
-          <div class="feedback-date">
-            <i class="far fa-clock"></i> {{ feedback.date }}
+          <div class="feedback-stars">
+            <i *ngFor="let star of getStars(feedback.rating)" class="fas fa-star"></i>
+            <i *ngFor="let star of getEmptyStars(feedback.rating)" class="far fa-star"></i>
           </div>
         </div>
-      </div>
-      
-      <div *ngIf="feedbacks.length === 0" class="no-feedback">
-        <i class="fas fa-comment-slash"></i>
-        <p>अद्याप कोणतीही प्रतिक्रिया नाही. तुम्ही पहिले व्हा!</p>
+        <p class="feedback-text">"{{ feedback.message }}"</p>
+        <div class="feedback-date">
+          <i class="far fa-clock"></i> {{ feedback.date }}
+        </div>
       </div>
 
       <a routerLink="/feedback-email" class="view-all-feedback">
         <i class="fas fa-envelope"></i> ईमेलद्वारे प्रतिक्रिया पाठवा
       </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHATSAPP SECTION ===== -->
+<section class="whatsapp-section" id="whatsapp">
+  <div class="section-header">
+    <span class="section-subtitle"><i class="fab fa-whatsapp"></i> WhatsApp</span>
+    <h2 class="section-title">आम्हाला <span class="highlight">WhatsApp</span> वर संपर्क करा</h2>
+    <div class="title-line"></div>
+    <p class="section-desc">आपल्या मोबाईलवर थेट WhatsApp वर आमच्याशी संपर्क साधा.</p>
+  </div>
+
+  <div class="whatsapp-grid">
+    <div class="whatsapp-card">
+      <div class="whatsapp-icon-large">
+        <i class="fab fa-whatsapp"></i>
+      </div>
+      <h3>WhatsApp वर संपर्क करा</h3>
+      <p>आपला संदेश थेट आमच्या WhatsApp वर पाठवा. आम्ही लवकरच प्रतिसाद देऊ.</p>
+      
+      <div class="whatsapp-number-box">
+        <i class="fas fa-phone-alt"></i>
+        <span>7798031251</span>
+      </div>
+      
+      <!-- Quick Messages -->
+      <div class="quick-messages">
+        <p><strong>त्वरित संदेश:</strong></p>
+        <div class="quick-btn-group">
+          <button class="quick-btn" (click)="sendWhatsAppMessage('पंप दुरुस्ती')">
+            🔧 पंप दुरुस्ती
+          </button>
+          <button class="quick-btn" (click)="sendWhatsAppMessage('नवीन पंप विक्री')">
+            🛒 नवीन पंप
+          </button>
+          <button class="quick-btn" (click)="sendWhatsAppMessage('सर्व्हिसिंग')">
+            🔧 सर्व्हिसिंग
+          </button>
+          <button class="quick-btn" (click)="sendWhatsAppMessage('इतर सेवा')">
+            📞 इतर
+          </button>
+        </div>
+      </div>
+      
+      <a href="https://wa.me/917798031251?text=नमस्कार,%20%F0%9F%91%8B%0A%0A%F0%9F%92%AC%20*मला%20नदाफ%20इलेक्ट्रिकल्सच्या%20सेवांबद्दल%20अधिक%20माहिती%20हवी%20होती.*%0A%0A%F0%9F%94%A7%20माझी%20सेवा%20आवश्यकता:%0A-%20%F0%9F%94%A7%20सबमर्सिबल%20पंप%0A-%20%F0%9F%94%A7%20बोअरवेल%20पंप%0A-%20%F0%9F%94%A7%20मोटार%20रिवाइंडिंग%0A-%20%F0%9F%94%A7%20इतर%20विद्युत%20सेवा%0A%0A%F0%9F%99%8F%20कृपया%20मला%20लवकर%20संपर्क%20करा." 
+         target="_blank" 
+         class="whatsapp-btn-main">
+        <i class="fab fa-whatsapp"></i> WhatsApp वर संपर्क करा
+      </a>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="contact-card">
+      <h3><i class="fas fa-envelope"></i> त्वरित संपर्क</h3>
+      <p>आपला संदेश टाका, आम्ही लवकरच आपल्याशी संपर्क साधू.</p>
+      
+      <form class="simple-form" (ngSubmit)="sendContactEmail()">
+        <div class="form-group">
+          <input type="text" [(ngModel)]="contactData.name" name="name" placeholder="तुमचे नाव" required />
+        </div>
+        <div class="form-group">
+          <input type="tel" [(ngModel)]="contactData.phone" name="phone" placeholder="मोबाईल नंबर" required />
+        </div>
+        <div class="form-group">
+          <textarea rows="3" [(ngModel)]="contactData.message" name="message" placeholder="तुमचा संदेश..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">
+          <i class="fas fa-paper-plane"></i> संदेश पाठवा
+        </button>
+      </form>
+      
+      <div *ngIf="contactSuccess" class="success-msg">
+        ✅ धन्यवाद! आम्ही लवकरच संपर्क साधू.
+      </div>
     </div>
   </div>
 </section>
@@ -518,7 +580,6 @@
     <div class="contact-form-wrapper">
       <h3><i class="fas fa-paper-plane"></i> संदेश पाठवा</h3>
       
-      <!-- Success Message -->
       <div *ngIf="contactSuccess" class="contact-success">
         <i class="fas fa-check-circle"></i>
         <p>✅ धन्यवाद! आपला संदेश यशस्वीरित्या पाठवला गेला. आम्ही लवकरच आपल्याशी संपर्क साधू.</p>
@@ -567,7 +628,7 @@
 <footer class="footer">
   <div class="footer-content">
     <div class="footer-section">
-      <h3><i class="fas fa-bolt"></i> नदाफ इलेक्ट्रिकल</h3>
+      <h3><i class="fas fa-bolt"></i> नदाफ इलेक्ट्रिकल्स</h3>
       <p>विश्वासार्ह सेवा, उत्कृष्ट गुणवत्ता आणि ग्राहकांचे समाधान.</p>
       <div class="social-links">
         <a href="https://wa.me/917798031251" target="_blank"><i class="fab fa-whatsapp"></i></a>
@@ -576,7 +637,7 @@
         <a href="tel:7798031251"><i class="fas fa-phone-alt"></i></a>
       </div>
     </div>
-
+    
     <div class="footer-section">
       <h4>त्वरित दुवे</h4>
       <ul>
@@ -588,7 +649,7 @@
         <li><a href="#contact">संपर्क</a></li>
       </ul>
     </div>
-
+    
     <div class="footer-section">
       <h4>संपर्क</h4>
       <p><i class="fas fa-user"></i> साकीब चांदसो नदाफ</p>
@@ -597,8 +658,8 @@
       <p><i class="fas fa-map-marker-alt"></i> नांदणी, शिरोळ, कोल्हापूर</p>
     </div>
   </div>
-
+  
   <div class="footer-bottom">
-    <p>© 2026 नदाफ इलेक्ट्रिकल. सर्व हक्क राखीव.</p>
+    <p>© 2026 नदाफ इलेक्ट्रिकल्स. सर्व हक्क राखीव.</p>
   </div>
 </footer>

@@ -2,7 +2,6 @@
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import emailjs from '@emailjs/browser';
 
 @Component({
   selector: 'app-home',
@@ -33,6 +32,11 @@ export class HomeComponent {
   contactSuccess: boolean = false;
 
   // ========================================
+  // WHATSAPP NUMBER
+  // ========================================
+  private readonly WHATSAPP_NUMBER = '917798031251';
+
+  // ========================================
   // FEEDBACK DATA
   // ========================================
   feedbacks: any[] = [
@@ -40,47 +44,54 @@ export class HomeComponent {
       name: 'रवी पाटील',
       location: 'शिरोळ',
       rating: 5,
-      message: 'नदाफ इलेक्ट्रिकलची सेवा खूप चांगली आहे. पंप दुरुस्ती जलद आणि कार्यक्षम. वाजवी दर. मी नक्कीच पुन्हा सेवा घेईन.',
+      message: 'नदाफ इलेक्ट्रिकल्सची सेवा खूप चांगली आहे. पंप दुरुस्ती जलद आणि कार्यक्षम. वाजवी दर.',
       date: '२ दिवसांपूर्वी'
     },
     {
       name: 'सुनीता देशमुख',
       location: 'नांदणी',
       rating: 5,
-      message: 'सबमर्सिबल पंप बसवण्यात उत्तम मदत. तंत्रज्ञ खूप अनुभवी आणि मदतशील. सेवेचा दर्जा उत्कृष्ट.',
+      message: 'सबमर्सिबल पंप बसवण्यात उत्तम मदत. तंत्रज्ञ खूप अनुभवी आणि मदतशील.',
       date: '५ दिवसांपूर्वी'
     },
     {
       name: 'अजय जाधव',
       location: 'कोल्हापूर',
       rating: 4,
-      message: 'मोटार रिवाइंडिंग उत्तम केले. पंप आता नवीनसारखा चालतो. सेवा वेळेवर आणि गुणवत्तापूर्ण.',
+      message: 'मोटार रिवाइंडिंग उत्तम केले. पंप आता नवीनसारखा चालतो.',
       date: '१ आठवड्यापूर्वी'
     }
   ];
 
   // ========================================
-  // EMAILJS CREDENTIALS
-  // ========================================
-  private readonly EMAILJS_PUBLIC_KEY = '8ArkQ8zQwZvvvu5a1';
-  private readonly EMAILJS_SERVICE_ID = 'service_7ekl9sw';
-  private readonly CONTACT_TEMPLATE_ID = 'template_7ivshlm';
-
-  // ========================================
   // CONSTRUCTOR
   // ========================================
   constructor() {
-    emailjs.init(this.EMAILJS_PUBLIC_KEY);
-    console.log('✅ EmailJS initialized for contact form!');
+    console.log('✅ Nadaf Electricals Website Loaded!');
+    console.log('📞 Contact: 7798031251');
   }
 
   // ========================================
-  // SEND CONTACT EMAIL
+  // WHATSAPP METHODS
+  // ========================================
+  openWhatsApp(): void {
+    const message = 'नमस्कार,%20मला%20नदाफ%20इलेक्ट्रिकल्सच्या%20सेवांबद्दल%20अधिक%20माहिती%20हवी%20होती.';
+    const url = `https://wa.me/${this.WHATSAPP_NUMBER}?text=${message}`;
+    window.open(url, '_blank');
+  }
+
+  sendWhatsAppMessage(service: string): void {
+    const message = `नमस्कार,%20मला%20${service}%20सेवेबद्दल%20अधिक%20माहिती%20हवी%20होती.`;
+    const url = `https://wa.me/${this.WHATSAPP_NUMBER}?text=${message}`;
+    window.open(url, '_blank');
+  }
+
+  // ========================================
+  // CONTACT FORM
   // ========================================
   async sendContactEmail(): Promise<void> {
     if (this.isContactSending) return;
 
-    // Validation
     if (!this.contactData.name || !this.contactData.phone || !this.contactData.message) {
       alert('⚠️ कृपया सर्व आवश्यक फील्ड भरा.');
       return;
@@ -95,37 +106,11 @@ export class HomeComponent {
     this.contactSuccess = false;
 
     try {
-      const currentDate = new Date().toLocaleString('mr-IN', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
-      });
+      // Open WhatsApp with the message
+      const message = `नमस्कार,%20मी%20${this.contactData.name}%20(${this.contactData.phone})%20यांनी%20संपर्क%20साधला%20आहे.%0A%0A📝%20सेवा:%20${this.contactData.service}%0A📝%20संदेश:%20${this.contactData.message}`;
+      const url = `https://wa.me/${this.WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
 
-      const contactParams = {
-        user_name: this.contactData.name,
-        user_phone: this.contactData.phone,
-        user_email: this.contactData.email || 'Not provided',
-        user_location: 'Contact Form',
-        user_rating: 'N/A',
-        user_service: this.contactData.service,
-        user_message: this.contactData.message,
-        user_consent: 'होय ✅',
-        submission_date: currentDate,
-        to_email: 'nadafgroup.in@gmail.com'
-      };
-
-      console.log('📧 Sending contact email...', contactParams);
-
-      await emailjs.send(
-        this.EMAILJS_SERVICE_ID,
-        this.CONTACT_TEMPLATE_ID,
-        contactParams,
-        this.EMAILJS_PUBLIC_KEY
-      );
-
-      console.log('✅ Contact email sent!');
       this.contactSuccess = true;
 
       setTimeout(() => {
@@ -133,7 +118,7 @@ export class HomeComponent {
       }, 3000);
 
     } catch (error: any) {
-      console.error('❌ Contact email error:', error);
+      console.error('❌ Contact error:', error);
       alert('⚠️ संदेश पाठवताना त्रुटी आली. कृपया पुन्हा प्रयत्न करा.');
     } finally {
       this.isContactSending = false;
