@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="वाजवी दर">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f2532"/>
+      <stop offset="55%" stop-color="#1a3a4a"/>
+      <stop offset="100%" stop-color="#295266"/>
+    </linearGradient>
+    <linearGradient id="gold4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fae4a6"/>
+      <stop offset="50%" stop-color="#e3b95c"/>
+      <stop offset="100%" stop-color="#c49234"/>
+    </linearGradient>
+    <radialGradient id="glow4" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#d4a853" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#d4a853" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg4)"/>
+  <circle cx="200" cy="145" r="135" fill="url(#glow4)"/>
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 60 H400 M0 120 H400 M0 180 H400 M0 240 H400"/>
+    <path d="M80 0 V300 M160 0 V300 M240 0 V300 M320 0 V300"/>
+  </g>
+  <!-- Clean transparent estimate sheet (back right) -->
+  <g transform="translate(185,54)">
+    <rect width="142" height="178" rx="14" fill="#ffffff" fill-opacity="0.96"/>
+    <rect x="0" y="0" width="142" height="34" rx="14" fill="#2c5f7a"/>
+    <rect x="0" y="20" width="142" height="14" fill="#2c5f7a"/>
+    <circle cx="22" cy="17" r="5" fill="#f5dc96"/>
+    <rect x="36" y="13" width="68" height="8" rx="4" fill="#ffffff" fill-opacity="0.85"/>
+    <!-- Estimate rows with green checks -->
+    <g transform="translate(18,54)">
+      <circle cx="8" cy="8" r="8" fill="#dcfce7"/>
+      <path d="M4 8 L7 11 L12 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+      <rect x="24" y="4" width="80" height="8" rx="4" fill="#cbd5e1"/>
+    </g>
+    <g transform="translate(18,86)">
+      <circle cx="8" cy="8" r="8" fill="#dcfce7"/>
+      <path d="M4 8 L7 11 L12 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+      <rect x="24" y="4" width="66" height="8" rx="4" fill="#cbd5e1"/>
+    </g>
+    <g transform="translate(18,118)">
+      <circle cx="8" cy="8" r="8" fill="#dcfce7"/>
+      <path d="M4 8 L7 11 L12 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+      <rect x="24" y="4" width="74" height="8" rx="4" fill="#cbd5e1"/>
+    </g>
+    <line x1="18" y1="146" x2="124" y2="146" stroke="#e2e8f0" stroke-width="2"/>
+    <rect x="18" y="156" width="52" height="10" rx="5" fill="#1a3a4a"/>
+    <rect x="86" y="156" width="38" height="10" rx="5" fill="#25d366"/>
+  </g>
+  <!-- Balanced Fair Scale + Golden Rupee Medallion (front left) -->
+  <g transform="translate(132,146)">
+    <circle r="66" fill="#0c202c" stroke="url(#gold4)" stroke-width="4"/>
+    <circle r="54" fill="none" stroke="#f5dc96" stroke-opacity="0.35" stroke-dasharray="4 4" stroke-width="1.5"/>
+    <!-- Rupee symbol -->
+    <text x="0" y="21" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="64" fill="url(#gold4)">₹</text>
+  </g>
+  <!-- Floating Price Tag / Best Value Pill -->
+  <g transform="translate(64,52)">
+    <rect width="106" height="32" rx="16" fill="#25d366"/>
+    <text x="53" y="21" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="12" fill="#ffffff">BEST VALUE</text>
+  </g>
+</svg>

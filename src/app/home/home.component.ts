@@ -95,6 +95,72 @@ export class HomeComponent {
   ];
 
   // ========================================
+  // ABOUT SECTORS DATA
+  // ========================================
+  sectors = [
+    {
+      title: 'शेती व सिंचन पंप',
+      description: 'बोअरवेल व ओपनवेल पंपांची अचूक उभारणी, स्टार्टर पॅनेल व शेतातील तात्काळ दुरुस्ती.',
+      icon: 'fas fa-tractor',
+      image: 'assets/images/sectors/agriculture-irrigation.jpg'
+    },
+    {
+      title: 'घरगुती व सोसायटी',
+      description: 'घरे व अपार्टमेंटसाठी शांत, टिकाऊ सबमर्सिबल पंप आणि स्वयंचलित पॅनेल उपाय.',
+      icon: 'fas fa-home',
+      image: 'assets/images/sectors/domestic-society.jpg'
+    },
+    {
+      title: 'व्यावसायिक व औद्योगिक',
+      description: 'हेवी-ड्युटी मोटार रिवाइंडिंग, थ्री-फेज पॅनेल तपासणी व इलेक्ट्रिकल ट्रबलशूटिंग.',
+      icon: 'fas fa-industry',
+      image: 'assets/images/services/electrical-service.jpg'
+    },
+    {
+      title: 'मूळ स्पेअर पार्ट्स',
+      description: 'कॅपॅसिटर, बेअरिंग, इम्पेलर, कॉपर वायर व स्टार्टर सुटे भाग एकाच ठिकाणी उपलब्ध.',
+      icon: 'fas fa-cogs',
+      image: 'assets/images/services/spare-parts.jpg'
+    }
+  ];
+
+  // ========================================
+  // WHY US DATA
+  // ========================================
+  whyFeatures = [
+    {
+      title: 'अनुभवी तंत्रज्ञ',
+      description: '१०+ वर्षांचा तांत्रिक अनुभव व अचूक निदान',
+      icon: 'fas fa-user-tie',
+      image: 'assets/images/why/experienced-technicians.svg'
+    },
+    {
+      title: 'दर्जेदार स्पेअर पार्ट्स',
+      description: '१००% मूळ व टिकाऊ कंपनीचे सुटे भाग',
+      icon: 'fas fa-check-circle',
+      image: 'assets/images/why/quality-spare-parts.svg'
+    },
+    {
+      title: 'जलद व विश्वासार्ह सेवा',
+      description: 'तात्काळ तपासणी आणि वेळेवर काम पूर्ण',
+      icon: 'fas fa-rocket',
+      image: 'assets/images/why/fast-reliable-service.svg'
+    },
+    {
+      title: 'वाजवी दर',
+      description: 'पारदर्शक दरपत्रक, कोणतेही छुपे शुल्क नाही',
+      icon: 'fas fa-rupee-sign',
+      image: 'assets/images/why/fair-rates.svg'
+    },
+    {
+      title: 'ग्राहकांचे समाधान',
+      description: '५००+ समाधानी ग्राहकांचा अखंड विश्वास',
+      icon: 'fas fa-smile',
+      image: 'assets/images/why/customer-satisfaction.svg'
+    }
+  ];
+
+  // ========================================
   // WHATSAPP NUMBER
   // ========================================
   private readonly WHATSAPP_NUMBER = '917798031251';
@@ -102,6 +168,8 @@ export class HomeComponent {
   // ========================================
   // FEEDBACK DATA
   // ========================================
+  selectedFeedbackRating: number = 5;
+  feedbackSubmitted: boolean = false;
   feedbacks: any[] = [
     {
       name: 'रवी पाटील',
@@ -292,7 +360,7 @@ export class HomeComponent {
     const location = (document.getElementById('feedbackLocation') as HTMLInputElement)?.value;
     const message = (document.getElementById('feedbackMessage') as HTMLTextAreaElement)?.value;
     const ratingInput = document.querySelector('input[name="rating"]:checked') as HTMLInputElement;
-    const rating = ratingInput ? parseInt(ratingInput.value) : 5;
+    const rating = ratingInput ? parseInt(ratingInput.value, 10) : (this.selectedFeedbackRating || 5);
     const consent = (document.getElementById('feedbackConsent') as HTMLInputElement)?.checked;
 
     if (!name || !phone || !message) {
@@ -310,6 +378,10 @@ export class HomeComponent {
 
     this.feedbacks.unshift(newFeedback);
     (document.getElementById('feedbackForm') as HTMLFormElement)?.reset();
-    alert('धन्यवाद! आपली प्रतिक्रिया यशस्वीरित्या पाठवली गेली. 🎉');
+    this.selectedFeedbackRating = 5;
+    this.feedbackSubmitted = true;
+    setTimeout(() => {
+      this.feedbackSubmitted = false;
+    }, 5000);
   }
 }

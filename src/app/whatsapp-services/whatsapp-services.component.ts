@@ -159,7 +159,7 @@ export class WhatsappServicesComponent {
     } else if (quick.action === 'email') {
       window.location.href = 'mailto:nadafgroup.in@gmail.com';
     } else if (quick.action === 'address') {
-      alert('📍 रेणुका मंदिराजवळ, मु.पो. नांदणी, ता. शिरोळ, जि. कोल्हापूर, महाराष्ट्र - 416102\nNear Renuka Mandir, A/P: Nandani, Tal: Shirol, Dist: Kolhapur, Maharashtra - 416102');
+      alert('📍 रेणुका मंदिराजवळ, मु.पो. नांदणी, ता. शिरोळ, जि. कोल्हापूर, महाराष्ट्र - 416102');
     }
   }
 }

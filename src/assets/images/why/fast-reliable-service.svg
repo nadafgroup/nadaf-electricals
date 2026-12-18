@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="जलद व विश्वासार्ह सेवा">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d2431"/>
+      <stop offset="60%" stop-color="#153c4f"/>
+      <stop offset="100%" stop-color="#1b545e"/>
+    </linearGradient>
+    <linearGradient id="gold3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5dc96"/>
+      <stop offset="100%" stop-color="#d4a853"/>
+    </linearGradient>
+    <radialGradient id="glow3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#25d366" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#25d366" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg3)"/>
+  <circle cx="205" cy="150" r="130" fill="url(#glow3)"/>
+  <!-- Speed lines -->
+  <g stroke="#25d366" stroke-opacity="0.35" stroke-width="2.5" stroke-linecap="round">
+    <line x1="36" y1="108" x2="108" y2="108"/>
+    <line x1="22" y1="138" x2="96" y2="138"/>
+    <line x1="48" y1="168" x2="104" y2="168"/>
+    <line x1="30" y1="196" x2="88" y2="196"/>
+  </g>
+  <!-- Express Stopwatch -->
+  <rect x="184" y="42" width="32" height="14" rx="4" fill="url(#gold3)"/>
+  <rect x="195" y="54" width="10" height="10" fill="#d4a853"/>
+  <circle cx="200" cy="150" r="82" fill="#0c202c" stroke="url(#gold3)" stroke-width="4"/>
+  <circle cx="200" cy="150" r="68" fill="#132e3d" stroke="#25d366" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 7"/>
+  <!-- Clock ticks -->
+  <g stroke="#ffffff" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round">
+    <line x1="200" y1="86" x2="200" y2="95"/>
+    <line x1="200" y1="205" x2="200" y2="214"/>
+    <line x1="136" y1="150" x2="145" y2="150"/>
+    <line x1="255" y1="150" x2="264" y2="150"/>
+  </g>
+  <!-- Lightning Bolt center -->
+  <path d="M210 102 L176 154 H198 L188 198 L226 142 H203 Z" fill="url(#gold3)"/>
+  <!-- Floating 24/7 pill -->
+  <g transform="translate(256,74)">
+    <rect width="78" height="32" rx="16" fill="#25d366"/>
+    <text x="39" y="21" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="14" fill="#ffffff">24 / 7</text>
+  </g>
+  <!-- Trust check pill bottom -->
+  <g transform="translate(264,192)">
+    <circle cx="20" cy="20" r="20" fill="#1a3a4a" stroke="#25d366" stroke-width="2"/>
+    <path d="M12 20 L18 26 L29 14" fill="none" stroke="#25d366" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

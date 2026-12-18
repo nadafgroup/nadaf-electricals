@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="दर्जेदार स्पेअर पार्ट्स">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f2634"/>
+      <stop offset="55%" stop-color="#1b3f52"/>
+      <stop offset="100%" stop-color="#27566e"/>
+    </linearGradient>
+    <linearGradient id="copper2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2a66d"/>
+      <stop offset="100%" stop-color="#b85d28"/>
+    </linearGradient>
+    <linearGradient id="gold2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5dc96"/>
+      <stop offset="100%" stop-color="#d4a853"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#f2a66d" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#f2a66d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg2)"/>
+  <circle cx="200" cy="145" r="130" fill="url(#glow2)"/>
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 60 H400 M0 120 H400 M0 180 H400 M0 240 H400"/>
+    <path d="M80 0 V300 M160 0 V300 M240 0 V300 M320 0 V300"/>
+  </g>
+  <!-- Precision bearing gear (left) -->
+  <g transform="translate(115,152)">
+    <circle r="48" fill="#132e3d" stroke="#94a3b8" stroke-width="4" stroke-dasharray="10 6"/>
+    <circle r="36" fill="#1a3a4a" stroke="#e2e8f0" stroke-width="3"/>
+    <circle r="18" fill="#0f2634" stroke="#cbd5e1" stroke-width="3"/>
+    <circle cx="0" cy="-27" r="4" fill="#e2e8f0"/>
+    <circle cx="23" cy="-13" r="4" fill="#e2e8f0"/>
+    <circle cx="23" cy="13" r="4" fill="#e2e8f0"/>
+    <circle cx="0" cy="27" r="4" fill="#e2e8f0"/>
+    <circle cx="-23" cy="13" r="4" fill="#e2e8f0"/>
+    <circle cx="-23" cy="-13" r="4" fill="#e2e8f0"/>
+  </g>
+  <!-- Copper motor coil spool (center-right) -->
+  <g transform="translate(215,96)">
+    <rect x="0" y="0" width="96" height="16" rx="5" fill="#cbd5e1"/>
+    <rect x="10" y="16" width="76" height="72" rx="6" fill="url(#copper2)"/>
+    <g stroke="#7c2d12" stroke-opacity="0.45" stroke-width="2">
+      <line x1="10" y1="28" x2="86" y2="28"/>
+      <line x1="10" y1="40" x2="86" y2="40"/>
+      <line x1="10" y1="52" x2="86" y2="52"/>
+      <line x1="10" y1="64" x2="86" y2="64"/>
+      <line x1="10" y1="76" x2="86" y2="76"/>
+    </g>
+    <rect x="0" y="88" width="96" height="16" rx="5" fill="#cbd5e1"/>
+  </g>
+  <!-- Quality Verified Shield Badge -->
+  <g transform="translate(166,144)">
+    <path d="M34 0 L68 12 V38 C68 60 52 74 34 82 C16 74 0 60 0 38 V12 Z" fill="#0c202c" stroke="url(#gold2)" stroke-width="2.5"/>
+    <path d="M20 40 L30 50 L50 28" fill="none" stroke="#25d366" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Top Genuine pill -->
+  <rect x="136" y="34" width="128" height="30" rx="15" fill="rgba(255,255,255,0.08)" stroke="#d4a853" stroke-width="1.2"/>
+  <text x="200" y="54" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="12" fill="#f5dc96">100% GENUINE</text>
+</svg>

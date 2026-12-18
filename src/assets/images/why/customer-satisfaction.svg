@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="ग्राहकांचे समाधान">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f2634"/>
+      <stop offset="60%" stop-color="#1a3a4a"/>
+      <stop offset="100%" stop-color="#224b60"/>
+    </linearGradient>
+    <linearGradient id="gold5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fae4a6"/>
+      <stop offset="100%" stop-color="#d4a853"/>
+    </linearGradient>
+    <radialGradient id="glow5" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#f5dc96" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#f5dc96" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg5)"/>
+  <circle cx="200" cy="148" r="130" fill="url(#glow5)"/>
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 60 H400 M0 120 H400 M0 180 H400 M0 240 H400"/>
+    <path d="M80 0 V300 M160 0 V300 M240 0 V300 M320 0 V300"/>
+  </g>
+  <!-- 5 Golden Stars Arc -->
+  <g fill="url(#gold5)">
+    <polygon points="104,68 108,78 119,79 111,86 113,97 104,91 95,97 97,86 89,79 100,78"/>
+    <polygon points="152,52 156,62 167,63 159,70 161,81 152,75 143,81 145,70 137,63 148,62"/>
+    <polygon points="200,44 205,56 218,57 208,66 211,79 200,72 189,79 192,66 182,57 195,56"/>
+    <polygon points="248,52 252,62 263,63 255,70 257,81 248,75 239,81 241,70 233,63 244,62"/>
+    <polygon points="296,68 300,78 311,79 303,86 305,97 296,91 287,97 289,86 281,79 292,78"/>
+  </g>
+  <!-- Central Satisfaction Seal -->
+  <circle cx="200" cy="170" r="66" fill="#0c202c" stroke="url(#gold5)" stroke-width="3.5"/>
+  <circle cx="200" cy="170" r="54" fill="#143242" stroke="#25d366" stroke-opacity="0.5" stroke-width="2"/>
+  <!-- Happy Smile Curve + Heart/Check -->
+  <circle cx="182" cy="156" r="5" fill="#f5dc96"/>
+  <circle cx="218" cy="156" r="5" fill="#f5dc96"/>
+  <path d="M174 176 Q200 204 226 176" fill="none" stroke="url(#gold5)" stroke-width="6" stroke-linecap="round"/>
+  <!-- Floating 98% / 500+ pills -->
+  <g transform="translate(56,198)">
+    <rect width="74" height="30" rx="15" fill="#25d366"/>
+    <text x="37" y="20" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="13" fill="#ffffff">98% ★</text>
+  </g>
+  <g transform="translate(270,198)">
+    <rect width="76" height="30" rx="15" fill="url(#gold5)"/>
+    <text x="38" y="20" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="13" fill="#0f2634">500+</text>
+  </g>
+</svg>
