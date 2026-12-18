@@ -98,7 +98,7 @@
         <div class="engineer-name">साकीब चांदसो नदाफ</div>
         <div class="engineer-contact-info">
           <span><i class="fas fa-phone-alt" aria-hidden="true"></i> 7798031251</span>
-          <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> नांदणी, शिरोळ, कोल्हापूर</span>
+          <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> रेणुका मंदिराजवळ, नांदणी, ता. शिरोळ, जि. कोल्हापूर - 416102</span>
         </div>
         <div class="engineer-actions">
           <a href="tel:7798031251" class="btn-call" aria-label="फोन कॉल करा - ७७९८०३१२५१">
@@ -182,35 +182,25 @@
   </div>
   
   <div class="services-grid">
-    <div class="service-card" aria-label="सबमर्सिबल पंप सेवा">
-      <div class="service-icon" aria-hidden="true"><i class="fas fa-water"></i></div>
-      <h3>सबमर्सिबल पंप</h3>
-      <p>विक्री, सर्व्हिस व दुरुस्ती</p>
-    </div>
-    <div class="service-card" aria-label="बोअरवेल पंप सेवा">
-      <div class="service-icon" aria-hidden="true"><i class="fas fa-drill"></i></div>
-      <h3>बोअरवेल पंप</h3>
-      <p>बसविणे, सर्व्हिसिंग व दुरुस्ती</p>
-    </div>
-    <div class="service-card" aria-label="मोटार रिवाइंडिंग सेवा">
-      <div class="service-icon" aria-hidden="true"><i class="fas fa-wrench"></i></div>
-      <h3>मोटार रिवाइंडिंग</h3>
-      <p>तज्ञ रिवाइंडिंग सेवा</p>
-    </div>
-    <div class="service-card" aria-label="इलेक्ट्रिकल सेवा">
-      <div class="service-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
-      <h3>इलेक्ट्रिकल सेवा</h3>
-      <p>ट्रबलशूटिंग व दुरुस्ती</p>
-    </div>
-    <div class="service-card" aria-label="स्टार्टर पॅनेल सेवा">
-      <div class="service-icon" aria-hidden="true"><i class="fas fa-cogs"></i></div>
-      <h3>स्टार्टर पॅनेल</h3>
-      <p>दुरुस्ती व बदली</p>
-    </div>
-    <div class="service-card" aria-label="स्पेअर पार्ट्स सेवा">
-      <div class="service-icon" aria-hidden="true"><i class="fas fa-sync"></i></div>
-      <h3>स्पेअर पार्ट्स</h3>
-      <p>मूळ स्पेअर पार्ट्स उपलब्ध</p>
+    <div *ngFor="let service of services"
+         class="service-card"
+         [attr.aria-label]="service.ariaLabel">
+      <div class="service-image">
+        <img [src]="service.image" [alt]="service.title" loading="lazy" />
+      </div>
+      <div class="service-body">
+        <div class="service-icon">
+          <i [class]="service.icon" aria-hidden="true"></i>
+        </div>
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.description }}</p>
+        <button type="button"
+                class="service-cta-btn"
+                (click)="sendWhatsAppMessage(service.title)"
+                [attr.aria-label]="service.title + ' बद्दल WhatsApp वर विचारा'">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> चौकशी करा
+        </button>
+      </div>
     </div>
   </div>
 </section>
@@ -224,21 +214,53 @@
     <p class="section-desc">आम्ही घरगुती, शेती, व्यावसायिक आणि औद्योगिक वापरासाठी सर्व प्रकारच्या पंपांच्या सेवा पुरवतो.</p>
   </div>
   
-  <div class="about-grid">
-    <div class="about-card" aria-label="सबमर्सिबल पंप सेवा">
-      <div class="about-icon" aria-hidden="true"><i class="fas fa-water"></i></div>
-      <h3>सबमर्सिबल पंप</h3>
-      <p>सर्व प्रकारच्या सबमर्सिबल पंपांची विक्री, सर्व्हिस व दुरुस्ती</p>
+  <div class="about-showcase">
+    <div class="about-story-card">
+      <div class="about-story-badge">
+        <i class="fas fa-award" aria-hidden="true"></i>
+        <span>१०+ वर्षांचा विश्वासार्ह अनुभव</span>
+      </div>
+      <h3>नांदणी, शिरोळ व कोल्हापूर परिसरातील तज्ञ इलेक्ट्रिकल व पंप सेवा</h3>
+      <p>
+        साकीब चांदसो नदाफ यांच्या नेतृत्वाखाली आम्ही घरगुती, शेती, व्यावसायिक आणि औद्योगिक वापरासाठी
+        सर्व प्रकारच्या सबमर्सिबल, बोअरवेल व ओपनवेल पंपांची विक्री, मोटार रिवाइंडिंग आणि अचूक दुरुस्ती सेवा देतो.
+      </p>
+      <ul class="about-highlights">
+        <li><i class="fas fa-check-circle" aria-hidden="true"></i> अनुभवी तंत्रज्ञ आणि आधुनिक तपासणी उपकरणे</li>
+        <li><i class="fas fa-check-circle" aria-hidden="true"></i> १००% मूळ व दर्जेदार स्पेअर पार्ट्सची हमी</li>
+        <li><i class="fas fa-check-circle" aria-hidden="true"></i> जलद सेवा, स्पष्ट दर आणि ग्राहकांचे पूर्ण समाधान</li>
+      </ul>
+      <div class="about-story-actions">
+        <a href="tel:7798031251" class="btn-call" aria-label="फोन कॉल करा">
+          <i class="fas fa-phone-alt" aria-hidden="true"></i> 7798031251
+        </a>
+        <a routerLink="/whatsapp-services" class="btn-whatsapp-hero" aria-label="WhatsApp सेवा">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp सेवा
+        </a>
+      </div>
     </div>
-    <div class="about-card" aria-label="बोअरवेल पंप सेवा">
-      <div class="about-icon" aria-hidden="true"><i class="fas fa-drill"></i></div>
-      <h3>बोअरवेल पंप</h3>
-      <p>बोअरवेल पंप बसविणे, सर्व्हिसिंग व दुरुस्ती</p>
-    </div>
-    <div class="about-card" aria-label="मोटार रिवाइंडिंग सेवा">
-      <div class="about-icon" aria-hidden="true"><i class="fas fa-tools"></i></div>
-      <h3>मोटार रिवाइंडिंग</h3>
-      <p>तज्ञ मोटार रिवाइंडिंग व इलेक्ट्रिकल ट्रबलशूटिंग</p>
+
+    <div class="about-sectors-grid">
+      <div class="sector-card">
+        <div class="sector-icon" aria-hidden="true"><i class="fas fa-tractor"></i></div>
+        <h4>शेती व सिंचन पंप</h4>
+        <p>बोअरवेल व ओपनवेल पंपांची अचूक उभारणी, स्टार्टर पॅनेल व शेतातील तात्काळ दुरुस्ती.</p>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon" aria-hidden="true"><i class="fas fa-home"></i></div>
+        <h4>घरगुती व सोसायटी</h4>
+        <p>घरे व अपार्टमेंटसाठी शांत, टिकाऊ सबमर्सिबल पंप आणि स्वयंचलित पॅनेल उपाय.</p>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon" aria-hidden="true"><i class="fas fa-industry"></i></div>
+        <h4>व्यावसायिक व औद्योगिक</h4>
+        <p>हेवी-ड्युटी मोटार रिवाइंडिंग, थ्री-फेज पॅनेल तपासणी व इलेक्ट्रिकल ट्रबलशूटिंग.</p>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon" aria-hidden="true"><i class="fas fa-cogs"></i></div>
+        <h4>मूळ स्पेअर पार्ट्स</h4>
+        <p>कॅपॅसिटर, बेअरिंग, इम्पेलर, कॉपर वायर व स्टार्टर सुटे भाग एकाच ठिकाणी उपलब्ध.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -274,6 +296,8 @@
     </div>
   </div>
 </section>
+
+
 
 <!-- ===== TESTIMONIALS SECTION ===== -->
 <section class="testimonials-section" id="testimonials" aria-label="ग्राहक प्रतिसाद">
@@ -494,7 +518,8 @@
         <div class="contact-icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></div>
         <div>
           <h4>पत्ता</h4>
-          <p>नांदणी, शिरोळ, कोल्हापूर. 416102</p>
+          <p>रेणुका मंदिराजवळ, मु.पो. नांदणी, ता. शिरोळ, जि. कोल्हापूर, महाराष्ट्र - 416102</p>
+          <p class="address-en">Near Renuka Mandir, A/P: Nandani, Tal: Shirol, Dist: Kolhapur, Maharashtra - 416102</p>
         </div>
       </div>
       
@@ -543,8 +568,11 @@
             <option value="बोअरवेल पंप बसविणे">बोअरवेल पंप बसविणे</option>
             <option value="सबमर्सिबल पंप दुरुस्ती">सबमर्सिबल पंप दुरुस्ती</option>
             <option value="मोटार रिवाइंडिंग">मोटार रिवाइंडिंग</option>
+            <option value="ओपनवेल पंप सेवा">ओपनवेल पंप सेवा</option>
             <option value="इलेक्ट्रिकल ट्रबलशूटिंग">इलेक्ट्रिकल ट्रबलशूटिंग</option>
             <option value="स्टार्टर पॅनेल दुरुस्ती">स्टार्टर पॅनेल दुरुस्ती</option>
+            <option value="स्पेअर पार्ट्स">स्पेअर पार्ट्स</option>
+            <option value="पंप बसविणे">पंप बसविणे</option>
           </select>
         </div>
         <div class="form-group">
@@ -557,6 +585,39 @@
           {{ isContactSending ? 'पाठवत आहे...' : 'संदेश पाठवा' }}
         </button>
       </form>
+    </div>
+  </div>
+
+  <!-- ===== LOCATION MAP ===== -->
+  <div class="contact-map-wrapper">
+    <div class="contact-map-card">
+      <div class="contact-map-header">
+        <div class="map-title-group">
+          <div class="map-icon" aria-hidden="true">
+            <i class="fas fa-map-marked-alt"></i>
+          </div>
+          <div>
+            <h3>आमचे स्थान (Location Map)</h3>
+            <p>रेणुका मंदिराजवळ, मु.पो. नांदणी, ता. शिरोळ, जि. कोल्हापूर, महाराष्ट्र - 416102</p>
+          </div>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Renuka+Mandir,+Nandani,+Tal+Shirol,+Dist+Kolhapur,+Maharashtra+416102"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn-map-directions"
+           aria-label="Google Maps वर दिशा पहा">
+          <i class="fas fa-directions" aria-hidden="true"></i> Google Maps वर पहा
+        </a>
+      </div>
+      <div class="contact-map-frame">
+        <iframe
+          title="नदाफ इलेक्ट्रिकल्स - रेणुका मंदिराजवळ, नांदणी, शिरोळ, कोल्हापूर"
+          src="https://maps.google.com/maps?q=Renuka%20Mandir%2C%20Nandani%2C%20Shirol%2C%20Kolhapur%2C%20Maharashtra%20416102&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen>
+        </iframe>
+      </div>
     </div>
   </div>
 </section>
@@ -601,7 +662,7 @@
       <p><i class="fas fa-user" aria-hidden="true"></i> साकीब चांदसो नदाफ</p>
       <p><i class="fas fa-phone-alt" aria-hidden="true"></i> 7798031251</p>
       <p><i class="fas fa-envelope" aria-hidden="true"></i> nadafgroup.in&#64;gmail.com</p>
-      <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> नांदणी, शिरोळ, कोल्हापूर</p>
+      <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> रेणुका मंदिराजवळ, मु.पो. नांदणी, ता. शिरोळ, जि. कोल्हापूर, महाराष्ट्र - 416102</p>
     </div>
   </div>
   

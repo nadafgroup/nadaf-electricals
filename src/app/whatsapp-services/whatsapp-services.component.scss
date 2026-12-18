@@ -4,59 +4,120 @@
 
 .whatsapp-services-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
-  padding: 40px 20px;
+  background: linear-gradient(135deg, #f3f7fb 0%, #e6eef6 60%, #f8f5ed 100%);
+  padding: 36px 20px;
   display: flex;
   justify-content: center;
 }
 
 .whatsapp-container {
-  max-width: 1000px;
+  max-width: 1060px;
   width: 100%;
+}
+
+.top-action-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.btn-call-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #1a3a4a, #2c5f7a);
+  color: #ffffff;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 6px 20px rgba(26, 58, 74, 0.2);
+  transition: all 0.3s ease;
+}
+
+.btn-call-top:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(26, 58, 74, 0.28);
+  color: #ffffff;
 }
 
 /* ===== HEADER ===== */
 .whatsapp-header {
   text-align: center;
-  background: white;
-  padding: 40px;
+  background: linear-gradient(145deg, #1a3a4a 0%, #234d63 100%);
+  color: #ffffff;
+  padding: 44px 36px;
   border-radius: 24px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 20px 50px rgba(26, 58, 74, 0.16);
   margin-bottom: 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+.whatsapp-header::after {
+  content: '';
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 168, 83, 0.2), transparent 70%);
+  pointer-events: none;
+}
+
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(212, 168, 83, 0.18);
+  color: #f3d58d;
+  border: 1px solid rgba(212, 168, 83, 0.35);
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 18px;
 }
 
 .header-icon {
-  width: 70px;
-  height: 70px;
+  width: 74px;
+  height: 74px;
   background: linear-gradient(135deg, #25d366, #128C7E);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 15px;
+  margin: 0 auto 16px;
   font-size: 2.5rem;
   color: white;
-  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+  border: 3px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 12px 32px rgba(37, 211, 102, 0.35);
 }
 
 .whatsapp-header h1 {
-  color: #1a3a4a;
+  color: #ffffff;
   font-size: 2.2rem;
-  font-weight: 700;
-  margin: 0 0 8px;
+  font-weight: 800;
+  margin: 0 0 10px;
 }
 
 .header-subtitle {
-  color: #64748b;
+  color: rgba(255, 255, 255, 0.85);
   font-size: 1.05rem;
-  margin: 0 0 15px;
-  line-height: 1.6;
+  margin: 0 auto 18px;
+  max-width: 640px;
+  line-height: 1.65;
 }
 
 .header-line {
   width: 80px;
   height: 3px;
-  background: linear-gradient(90deg, #25d366, #128C7E);
+  background: linear-gradient(90deg, #d4a853, #25d366);
   border-radius: 2px;
   margin: 0 auto;
 }
@@ -149,30 +210,66 @@
 
 .service-card {
   background: #f8fafc;
-  padding: 25px 20px;
+  padding: 0;
   border-radius: 16px;
   text-align: center;
   cursor: pointer;
   transition: all 0.3s ease;
   border: 2px solid transparent;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
-.service-card:hover {
+.service-card:hover,
+.service-card.selected {
   transform: translateY(-5px);
   border-color: #25d366;
-  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.1);
+  box-shadow: 0 12px 32px rgba(37, 211, 102, 0.16);
+  background: #ffffff;
+}
+
+.service-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+
+.service-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.service-card:hover .service-image img {
+  transform: scale(1.06);
+}
+
+.service-body {
+  padding: 0 20px 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .service-icon {
-  width: 60px;
-  height: 60px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 12px;
-  font-size: 1.6rem;
+  margin: -28px auto 12px;
+  position: relative;
+  z-index: 2;
+  font-size: 1.5rem;
   color: white;
+  border: 3px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
 .service-card h3 {
@@ -598,13 +695,18 @@
   }
   
   .service-card {
-    padding: 20px 15px;
+    padding: 0;
+  }
+
+  .service-body {
+    padding: 0 15px 18px;
   }
   
   .service-icon {
-    width: 50px;
-    height: 50px;
-    font-size: 1.3rem;
+    width: 48px;
+    height: 48px;
+    margin-top: -24px;
+    font-size: 1.25rem;
   }
   
   .chat-header h3 {

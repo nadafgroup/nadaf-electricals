@@ -25,6 +25,7 @@ export class WhatsappServicesComponent {
       name: 'सबमर्सिबल पंप विक्री',
       description: 'सर्व प्रकारच्या सबमर्सिबल पंपांची विक्री',
       icon: 'fas fa-water',
+      image: 'assets/images/services/submersible-pump.jpg',
       color: 'linear-gradient(135deg, #1a3a4a, #2c5f7a)',
       message: 'सबमर्सिबल पंप विक्रीबद्दल अधिक माहिती हवी आहे.'
     },
@@ -33,6 +34,7 @@ export class WhatsappServicesComponent {
       name: 'बोअरवेल पंप बसविणे',
       description: 'बोअरवेल पंप बसविणे व सर्व्हिस',
       icon: 'fas fa-drill',
+      image: 'assets/images/services/borewell-pump.jpg',
       color: 'linear-gradient(135deg, #2c5f7a, #4a8aa8)',
       message: 'बोअरवेल पंप बसविण्यासाठी संपर्क साधा.'
     },
@@ -41,6 +43,7 @@ export class WhatsappServicesComponent {
       name: 'सबमर्सिबल पंप दुरुस्ती',
       description: 'तज्ञ दुरुस्ती सेवा',
       icon: 'fas fa-wrench',
+      image: 'assets/images/services/pump-installation.jpg',
       color: 'linear-gradient(135deg, #d4a853, #e8c87a)',
       message: 'माझा सबमर्सिबल पंप खराब झाला आहे, दुरुस्ती करायची आहे.'
     },
@@ -49,6 +52,7 @@ export class WhatsappServicesComponent {
       name: 'मोटार रिवाइंडिंग',
       description: 'मोटार रिवाइंडिंग व दुरुस्ती',
       icon: 'fas fa-sync',
+      image: 'assets/images/services/motor-rewinding.jpg',
       color: 'linear-gradient(135deg, #25d366, #128C7E)',
       message: 'मोटार रिवाइंडिंग करायचे आहे.'
     },
@@ -57,6 +61,7 @@ export class WhatsappServicesComponent {
       name: 'इलेक्ट्रिकल ट्रबलशूटिंग',
       description: 'इलेक्ट्रिकल समस्यांचे निवारण',
       icon: 'fas fa-bolt',
+      image: 'assets/images/services/electrical-service.jpg',
       color: 'linear-gradient(135deg, #f59e0b, #f97316)',
       message: 'इलेक्ट्रिकल समस्या आहे, तज्ञाची आवश्यकता आहे.'
     },
@@ -65,6 +70,7 @@ export class WhatsappServicesComponent {
       name: 'स्टार्टर पॅनेल दुरुस्ती',
       description: 'स्टार्टर पॅनेल दुरुस्ती व बदली',
       icon: 'fas fa-cogs',
+      image: 'assets/images/services/starter-panel.jpg',
       color: 'linear-gradient(135deg, #7c3aed, #8b5cf6)',
       message: 'स्टार्टर पॅनेल दुरुस्ती करायची आहे.'
     }
@@ -153,7 +159,7 @@ export class WhatsappServicesComponent {
     } else if (quick.action === 'email') {
       window.location.href = 'mailto:nadafgroup.in@gmail.com';
     } else if (quick.action === 'address') {
-      alert('📍 नांदणी, शिरोळ, कोल्हापूर. 416102');
+      alert('📍 रेणुका मंदिराजवळ, मु.पो. नांदणी, ता. शिरोळ, जि. कोल्हापूर, महाराष्ट्र - 416102\nNear Renuka Mandir, A/P: Nandani, Tal: Shirol, Dist: Kolhapur, Maharashtra - 416102');
     }
   }
 }

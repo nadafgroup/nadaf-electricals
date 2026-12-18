@@ -1,4 +1,4 @@
-﻿import { Component, HostListener } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
@@ -31,6 +31,68 @@ export class HomeComponent {
   };
   isContactSending: boolean = false;
   contactSuccess: boolean = false;
+
+  // ========================================
+  // SERVICES DATA
+  // ========================================
+  services = [
+    {
+      title: 'सबमर्सिबल पंप',
+      description: 'विक्री, सर्व्हिस व दुरुस्ती',
+      icon: 'fas fa-water',
+      image: 'assets/images/services/submersible-pump.jpg',
+      ariaLabel: 'सबमर्सिबल पंप सेवा'
+    },
+    {
+      title: 'बोअरवेल पंप',
+      description: 'बसविणे, सर्व्हिसिंग व दुरुस्ती',
+      icon: 'fas fa-oil-can',
+      image: 'assets/images/services/borewell-pump.jpg',
+      ariaLabel: 'बोअरवेल पंप सेवा'
+    },
+    {
+      title: 'मोटार रिवाइंडिंग',
+      description: 'तज्ञ रिवाइंडिंग सेवा',
+      icon: 'fas fa-sync',
+      image: 'assets/images/services/motor-rewinding.jpg',
+      ariaLabel: 'मोटार रिवाइंडिंग सेवा'
+    },
+    {
+      title: 'ओपनवेल पंप',
+      description: 'विक्री, सर्व्हिस व दुरुस्ती',
+      icon: 'fas fa-tint',
+      image: 'assets/images/services/openwell-pump.jpg',
+      ariaLabel: 'ओपनवेल पंप सेवा'
+    },
+    {
+      title: 'इलेक्ट्रिकल सेवा',
+      description: 'ट्रबलशूटिंग व दुरुस्ती',
+      icon: 'fas fa-bolt',
+      image: 'assets/images/services/electrical-service.jpg',
+      ariaLabel: 'इलेक्ट्रिकल सेवा'
+    },
+    {
+      title: 'स्टार्टर पॅनेल',
+      description: 'दुरुस्ती व बदली',
+      icon: 'fas fa-cogs',
+      image: 'assets/images/services/starter-panel.jpg',
+      ariaLabel: 'स्टार्टर पॅनेल सेवा'
+    },
+    {
+      title: 'स्पेअर पार्ट्स',
+      description: 'मूळ स्पेअर पार्ट्स उपलब्ध',
+      icon: 'fas fa-tachometer-alt',
+      image: 'assets/images/services/spare-parts.jpg',
+      ariaLabel: 'स्पेअर पार्ट्स सेवा'
+    },
+    {
+      title: 'पंप बसविणे',
+      description: 'तज्ञ बसविणे सेवा',
+      icon: 'fas fa-tools',
+      image: 'assets/images/services/pump-installation.jpg',
+      ariaLabel: 'पंप बसविणे सेवा'
+    }
+  ];
 
   // ========================================
   // WHATSAPP NUMBER
